@@ -1,0 +1,127 @@
+/* Adaptify Tailwind v4 theme. Generated from the app theme on 2026-11-26.
+ * Use in your main CSS:  @import "tailwindcss";  @import "./adaptify-design-system/tailwind/tailwind-v4.css";
+ * "--color-*: initial" removes Tailwind's default palette so only Adaptify colours exist. */
+@theme {
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ink-0: #FFFFFF;
+  --color-ink-50: #F5F4FD;
+  --color-ink-100: #ECEAF8;
+  --color-ink-200: #DCD8F0;
+  --color-ink-300: #C3BDE2;
+  --color-ink-500: #7B7599;
+  --color-ink-600: #5B5579;
+  --color-ink-700: #3D3760;
+  --color-ink-900: #1D1842;
+  --color-grape-50: #F1EDFF;
+  --color-grape-100: #E2DAFF;
+  --color-grape-300: #A895FB;
+  --color-grape-500: #7255F2;
+  --color-grape-600: #5536DB;
+  --color-grape-700: #4126B5;
+  --color-grape-800: #2D1A88;
+  --color-mango-50: #FFF7DC;
+  --color-mango-100: #FFECA8;
+  --color-mango-300: #FFD95C;
+  --color-mango-500: #FFC21F;
+  --color-mango-600: #E89C00;
+  --color-mango-700: #955C00;
+  --color-ocean-50: #E8F4FF;
+  --color-ocean-100: #CFE8FF;
+  --color-ocean-300: #72C2FF;
+  --color-ocean-500: #1F9BF0;
+  --color-ocean-600: #0A73C2;
+  --color-ocean-700: #085A99;
+  --color-tomato-100: #FFE2DC;
+  --color-tomato-400: #FF7A63;
+  --color-tomato-600: #D23A25;
+  --color-mint-50: #E4F8EE;
+  --color-mint-200: #A9E7C8;
+  --color-mint-600: #137F4B;
+  --color-mint-800: #0B5532;
+  --color-berry-50: #FFEEF0;
+  --color-berry-200: #FFC3C9;
+  --color-berry-600: #C62839;
+  --color-berry-800: #83131F;
+  --color-honey-50: #FFF3DD;
+  --color-honey-200: #FFD88A;
+  --color-honey-700: #8A4E00;
+  --color-honey-900: #5A3200;
+  --color-indigo-50: #ECF0FF;
+  --color-indigo-200: #C8D2FF;
+  --color-indigo-600: #3B4FC4;
+  --color-indigo-800: #25327F;
+  --color-night-100: #D6CCFF;
+  --color-night-700: #3A22A0;
+  --color-night-900: #22136B;
+  --color-night-950: #170C4F;
+
+  --font-display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-body: Nunito, ui-rounded, system-ui, sans-serif;
+
+  --text-screen-title: 28px;
+  --text-screen-title--line-height: 34px;
+  --text-screen-title--font-weight: 700;
+  --text-section-title: 20px;
+  --text-section-title--line-height: 26px;
+  --text-section-title--font-weight: 700;
+  --text-item-title: 18px;
+  --text-item-title--line-height: 24px;
+  --text-item-title--font-weight: 700;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 500;
+  --text-body-small: 14px;
+  --text-body-small--line-height: 20px;
+  --text-body-small--font-weight: 500;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 800;
+  --text-child-title: 32px;
+  --text-child-title--line-height: 38px;
+  --text-child-title--font-weight: 800;
+  --text-child-question: 24px;
+  --text-child-question--line-height: 30px;
+  --text-child-question--font-weight: 800;
+  --text-child-item-title: 20px;
+  --text-child-item-title--line-height: 26px;
+  --text-child-item-title--font-weight: 800;
+  --text-child-body: 18px;
+  --text-child-body--line-height: 26px;
+  --text-child-body--font-weight: 600;
+  --text-child-small: 16px;
+  --text-child-small--line-height: 22px;
+  --text-child-small--font-weight: 600;
+
+  --spacing: 4px; /* p-4 = 16px, like the app grid */
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 26px;
+  --radius-4xl: 34px;
+  --radius-5xl: 40px;
+  --radius-button: 16px;
+  --radius-field: 16px;
+  --radius-badge: 24px;
+  --radius-pill: 999px;
+  --radius-control: 16px;
+  --radius-card: 20px;
+
+  --shadow-soft: 0 4px 0 rgba(29,24,66,0.09);
+  --shadow-lift: 0 7px 2px rgba(29,24,66,0.14);
+  --shadow-ledge-grape: 0 4px 0 #2D1A88;
+  --shadow-ledge-mango: 0 4px 0 #E89C00;
+  --shadow-ledge-ink: 0 4px 0 #DCD8F0;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-tactilePress: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-tactileRelease: cubic-bezier(0, 0, 0.2, 1);
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+}

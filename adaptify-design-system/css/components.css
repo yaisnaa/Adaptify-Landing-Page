@@ -1,0 +1,389 @@
+/*
+ * Adaptify components for the web, translated from the mobile app's foundation components
+ * (apps/mobile/src/components/foundation: Button, Card, TextField, IconTile, AppText).
+ * Needs tokens/tokens.css loaded first. Plain CSS, no framework, no build step.
+ * Items marked "(web)" have no exact twin in the app; they are built only from app tokens.
+ */
+
+/* ===================================================================== */
+/* Base                                                                    */
+/* ===================================================================== */
+
+.ad-root,
+.ad-root body {
+  background: var(--ad-bg-app);
+  color: var(--ad-text-primary);
+  font-family: var(--ad-font-body);
+  font-weight: var(--ad-weight-body);
+  font-size: var(--ad-type-body);
+  line-height: var(--ad-lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ad-root--child { background: var(--ad-bg-app-child); }
+
+/* ===================================================================== */
+/* Typography (AppText textRole)                                           */
+/* ===================================================================== */
+
+.ad-display,
+.ad-screen-title,
+.ad-section-title,
+.ad-item-title {
+  font-family: var(--ad-font-display);
+  font-weight: var(--ad-weight-display);
+  color: var(--ad-text-primary);
+  margin: 0;
+}
+.ad-display        { font-size: var(--ad-type-display);       line-height: var(--ad-lh-display); }
+.ad-screen-title   { font-size: var(--ad-type-screen-title);  line-height: var(--ad-lh-screen-title); }
+.ad-section-title  { font-size: var(--ad-type-section-title); line-height: var(--ad-lh-section-title); }
+.ad-item-title     { font-size: var(--ad-type-item-title);    line-height: var(--ad-lh-item-title); }
+
+.ad-body       { font: var(--ad-weight-body) var(--ad-type-body)/var(--ad-lh-body) var(--ad-font-body); color: var(--ad-text-secondary); margin: 0; }
+.ad-body-small { font: var(--ad-weight-body) var(--ad-type-body-small)/var(--ad-lh-body-small) var(--ad-font-body); color: var(--ad-text-secondary); margin: 0; }
+.ad-strong     { font-weight: var(--ad-weight-body-strong); color: var(--ad-text-primary); }
+
+.ad-label {
+  font: var(--ad-weight-label) var(--ad-type-label)/var(--ad-lh-label) var(--ad-font-body);
+  letter-spacing: var(--ad-tracking-label);
+  text-transform: uppercase;
+  color: var(--ad-text-secondary);
+  margin: 0;
+}
+
+/* Child look: Baloo 2 everywhere */
+.ad-child-title      { font: var(--ad-weight-display-heavy) var(--ad-type-child-title)/var(--ad-lh-child-title) var(--ad-font-display); color: var(--ad-text-primary); margin: 0; }
+.ad-child-question   { font: var(--ad-weight-display-heavy) var(--ad-type-child-question)/var(--ad-lh-child-question) var(--ad-font-display); color: var(--ad-text-primary); margin: 0; }
+.ad-child-item-title { font: var(--ad-weight-display-heavy) var(--ad-type-child-item-title)/var(--ad-lh-child-item-title) var(--ad-font-display); color: var(--ad-text-primary); margin: 0; }
+.ad-child-body       { font: var(--ad-weight-child-body) var(--ad-type-child-body)/var(--ad-lh-child-body) var(--ad-font-display); color: var(--ad-text-secondary); margin: 0; }
+.ad-child-small      { font: var(--ad-weight-child-body) var(--ad-type-child-small)/var(--ad-lh-child-small) var(--ad-font-display); color: var(--ad-text-secondary); margin: 0; }
+
+.ad-link {
+  color: var(--ad-text-accent);
+  font-weight: var(--ad-weight-body-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ad-link:hover { color: var(--ad-grape-800); }
+
+/* ===================================================================== */
+/* Focus (one look everywhere: 3 px grape 700)                            */
+/* ===================================================================== */
+
+.ad-btn:focus-visible,
+.ad-card--interactive:focus-visible,
+.ad-link:focus-visible {
+  outline: var(--ad-border-width-focus) solid var(--ad-border-focus);
+  outline-offset: 2px;
+}
+
+/* ===================================================================== */
+/* Button                                                                  */
+/* Ceria tactile button: the face sits on a solid ledge and sinks when     */
+/* pressed. Total height 48 (face 44 + ledge 4). One filled button per view.*/
+/*   .ad-btn--primary   grape, white text (main action)                    */
+/*   .ad-btn--play      mango, ink text (child / "play" / hand-over action) */
+/*   .ad-btn--secondary outlined                                            */
+/*   .ad-btn--tertiary  text only                                           */
+/*   .ad-btn--danger    berry, always last                                  */
+/*   .ad-btn--lg        56 high, pill (child size)                          */
+/* ===================================================================== */
+
+.ad-btn {
+  --_bg: var(--ad-action-primary);
+  --_edge: var(--ad-action-primary-pressed);
+  --_fg: var(--ad-text-on-filled);
+  --_border: transparent;
+  --_ledge: var(--ad-ledge-depth);
+
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ad-space-2);
+  min-height: calc(var(--ad-control-height) - var(--_ledge));
+  min-width: var(--ad-control-height);
+  margin-bottom: var(--_ledge);
+  padding: 0 var(--ad-space-5);
+  border: var(--ad-border-width-control) solid var(--_border);
+  border-radius: var(--ad-radius-control);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: 0 var(--_ledge) 0 var(--_edge);
+  font-family: var(--ad-font-display);
+  font-weight: var(--ad-weight-display);
+  font-size: var(--ad-type-button);
+  line-height: var(--ad-lh-button);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--ad-duration-base) var(--ad-ease-release),
+    box-shadow var(--ad-duration-base) var(--ad-ease-release),
+    background-color var(--ad-duration-fast) var(--ad-ease-standard);
+}
+.ad-btn > svg { width: 20px; height: 20px; flex: none; }
+
+.ad-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(calc(var(--_ledge) - 1px));
+  box-shadow: 0 1px 0 var(--_edge);
+  transition-duration: var(--ad-duration-micro);
+  transition-timing-function: var(--ad-ease-press);
+}
+
+.ad-btn--primary { /* defaults above */ }
+
+.ad-btn--play {
+  --_bg: var(--ad-action-play);
+  --_edge: var(--ad-action-play-pressed);
+  --_fg: var(--ad-text-primary);
+}
+
+.ad-btn--secondary {
+  --_bg: var(--ad-bg-surface);
+  --_edge: var(--ad-border-default);
+  --_fg: var(--ad-action-primary);
+  --_border: var(--ad-border-default);
+}
+
+.ad-btn--danger {
+  --_bg: var(--ad-danger);
+  --_edge: var(--ad-danger-strong);
+  --_fg: var(--ad-text-on-filled);
+}
+
+.ad-btn--tertiary {
+  --_bg: transparent;
+  --_fg: var(--ad-action-primary);
+  --_ledge: 0px;
+  box-shadow: none;
+}
+.ad-btn--tertiary:active:not(:disabled) {
+  background: var(--ad-bg-selected);
+  transform: scale(var(--ad-scale-press));
+  box-shadow: none;
+}
+.ad-btn--tertiary:hover { background: var(--ad-action-primary-soft); }
+
+/* Disabled: solid and readable, never a faded copy of the colour */
+.ad-btn:disabled,
+.ad-btn[aria-disabled="true"] {
+  --_bg: var(--ad-action-disabled);
+  --_edge: var(--ad-action-disabled-border);
+  --_fg: var(--ad-action-disabled-text);
+  --_border: var(--ad-action-disabled-border);
+  cursor: not-allowed;
+}
+.ad-btn--tertiary:disabled { --_bg: transparent; --_border: transparent; opacity: var(--ad-opacity-disabled); }
+
+.ad-btn--lg {
+  --_ledge: var(--ad-ledge-depth-lg);
+  min-height: calc(var(--ad-control-height-lg) - var(--_ledge));
+  border-radius: var(--ad-radius-pill);
+  padding: 0 var(--ad-space-6);
+  font-size: var(--ad-type-button-lg);
+  line-height: var(--ad-lh-button-lg);
+}
+
+.ad-btn--block { display: flex; width: 100%; }
+.ad-btn--icon  { padding: 0 var(--ad-space-3); width: var(--ad-control-height); }
+
+/* ===================================================================== */
+/* Card (v5 containers)                                                    */
+/*   .ad-card               white, 1 px border, radius 20, no shadow        */
+/*   .ad-card--tonal        quiet filled area                               */
+/*   .ad-card--bold-<c>     strong fill (max one per view on calm pages)    */
+/*   .ad-card--selected     grape tint on a grape ledge                     */
+/*   .ad-card--interactive  drops onto its ledge when pressed               */
+/* No card inside a card.                                                  */
+/* ===================================================================== */
+
+.ad-card {
+  --_on: var(--ad-text-primary);
+  --_secondary: var(--ad-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ad-space-3);
+  padding: var(--ad-space-4);
+  background: var(--ad-bg-surface);
+  border: var(--ad-border-width) solid var(--ad-border-default);
+  border-radius: var(--ad-radius-card);
+  color: var(--_secondary);
+}
+.ad-card > .ad-card__title,
+.ad-card .ad-item-title,
+.ad-card .ad-section-title { color: var(--_on); }
+.ad-card__title {
+  font-family: var(--ad-font-display);
+  font-weight: var(--ad-weight-display);
+  font-size: 20px;
+  line-height: 26px;
+  margin: 0;
+}
+.ad-card__text { margin: 0; color: var(--_secondary); }
+
+.ad-card--tonal { background: var(--ad-bg-muted); border-color: transparent; }
+.ad-card--plain { background: transparent; border-color: transparent; padding: 0; }
+
+.ad-card--bold-grape  { background: var(--ad-bold-grape-bg);  border-color: transparent; --_on: var(--ad-bold-grape-on);  --_secondary: var(--ad-bold-grape-secondary); }
+.ad-card--bold-ink    { background: var(--ad-bold-ink-bg);    border-color: transparent; --_on: var(--ad-bold-ink-on);    --_secondary: var(--ad-bold-ink-secondary); }
+.ad-card--bold-indigo { background: var(--ad-bold-indigo-bg); border-color: transparent; --_on: var(--ad-bold-indigo-on); --_secondary: var(--ad-bold-indigo-secondary); }
+.ad-card--bold-ocean  { background: var(--ad-bold-ocean-bg);  border-color: transparent; --_on: var(--ad-bold-ocean-on);  --_secondary: var(--ad-bold-ocean-secondary); }
+.ad-card--bold-mint   { background: var(--ad-bold-mint-bg);   border-color: transparent; --_on: var(--ad-bold-mint-on);   --_secondary: var(--ad-bold-mint-secondary); }
+.ad-card--bold-berry  { background: var(--ad-bold-berry-bg);  border-color: transparent; --_on: var(--ad-bold-berry-on);  --_secondary: var(--ad-bold-berry-secondary); }
+.ad-card--bold-tomato { background: var(--ad-bold-tomato-bg); border-color: transparent; --_on: var(--ad-bold-tomato-on); --_secondary: var(--ad-bold-tomato-secondary); }
+.ad-card--bold-honey  { background: var(--ad-bold-honey-bg);  border-color: transparent; --_on: var(--ad-bold-honey-on);  --_secondary: var(--ad-bold-honey-secondary); }
+.ad-card--bold-night  { background: var(--ad-bold-night-bg);  border-color: transparent; --_on: var(--ad-bold-night-on);  --_secondary: var(--ad-bold-night-secondary); }
+.ad-card--bold-mango  { background: var(--ad-bold-mango-bg);  border-color: transparent; --_on: var(--ad-bold-mango-on);  --_secondary: var(--ad-bold-mango-secondary); }
+
+.ad-card--selected {
+  background: var(--ad-bg-selected);
+  border: var(--ad-border-width-control) solid var(--ad-border-selected);
+  border-radius: var(--ad-radius-xl);
+  padding: var(--ad-space-5);
+  box-shadow: 0 4px 0 var(--ad-border-selected);
+}
+
+.ad-card--interactive {
+  cursor: pointer;
+  min-height: var(--ad-control-height);
+  text-decoration: none;
+  transition: transform var(--ad-duration-base) var(--ad-ease-release);
+}
+.ad-card--interactive:hover { border-color: var(--ad-border-strong); }
+.ad-card--interactive:active {
+  transform: translateY(var(--ad-ledge-press)) scale(var(--ad-scale-press));
+  transition-duration: var(--ad-duration-micro);
+}
+
+/* ===================================================================== */
+/* Text field                                                              */
+/* Thick edge with a deeper bottom ledge. Rest ink 200, filled ink 300,    */
+/* focus grape, error berry.                                               */
+/* ===================================================================== */
+
+.ad-field { display: flex; flex-direction: column; gap: var(--ad-space-2); width: 100%; }
+.ad-field__label {
+  font: var(--ad-weight-body-strong) 16px/22px var(--ad-font-body);
+  color: var(--ad-text-secondary);
+}
+.ad-field__input {
+  width: 100%;
+  min-height: var(--ad-field-height);
+  padding: 0 var(--ad-space-4);
+  border: var(--ad-border-width-control) solid var(--ad-border-default);
+  border-bottom-width: 4px;
+  border-radius: var(--ad-radius-control);
+  background: var(--ad-bg-surface);
+  color: var(--ad-text-primary);
+  font: var(--ad-weight-body) var(--ad-type-body)/var(--ad-lh-body) var(--ad-font-body);
+  outline: none;
+  transition: border-color var(--ad-duration-fast) var(--ad-ease-standard);
+}
+textarea.ad-field__input { padding-block: var(--ad-space-3); min-height: var(--ad-control-height-lg); }
+.ad-field__input::placeholder { color: var(--ad-ink-500); }
+.ad-field__input:not(:placeholder-shown) { border-color: var(--ad-border-strong); }
+.ad-field__input:focus { border-color: var(--ad-grape-600); }
+.ad-field__input:disabled { background: var(--ad-bg-muted); color: var(--ad-text-disabled); }
+.ad-field--error .ad-field__input,
+.ad-field__input[aria-invalid="true"] { border-color: var(--ad-danger); background: var(--ad-danger-soft); }
+.ad-field__help  { font: var(--ad-weight-body) 14px/20px var(--ad-font-body); color: var(--ad-ink-600); }
+.ad-field__error { font: var(--ad-weight-body-strong) 14px/20px var(--ad-font-body); color: var(--ad-danger); }
+
+/* ===================================================================== */
+/* Icon tile: borderless rounded square, soft tint + strong glyph          */
+/* Sizes sm 32 / md 44 / lg 56. Icons: Phosphor, weight "bold".            */
+/* ===================================================================== */
+
+.ad-icon-tile {
+  --_soft: var(--ad-cat-grape-soft);
+  --_strong: var(--ad-cat-grape-strong);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ad-icon-tile-md);
+  height: var(--ad-icon-tile-md);
+  border-radius: var(--ad-radius-lg);
+  background: var(--_soft);
+  color: var(--_strong);
+}
+.ad-icon-tile > svg { width: 22px; height: 22px; }
+.ad-icon-tile--sm { width: var(--ad-icon-tile-sm); height: var(--ad-icon-tile-sm); border-radius: var(--ad-radius-md); }
+.ad-icon-tile--sm > svg { width: 16px; height: 16px; }
+.ad-icon-tile--lg { width: var(--ad-icon-tile-lg); height: var(--ad-icon-tile-lg); border-radius: var(--ad-radius-xl); }
+.ad-icon-tile--lg > svg { width: 28px; height: 28px; }
+.ad-icon-tile--selected { background: var(--_strong); color: var(--ad-text-on-filled); }
+
+.ad-tone-grape  { --_soft: var(--ad-cat-grape-soft);  --_strong: var(--ad-cat-grape-strong); }
+.ad-tone-mango  { --_soft: var(--ad-cat-mango-soft);  --_strong: var(--ad-cat-mango-strong); }
+.ad-tone-ocean  { --_soft: var(--ad-cat-ocean-soft);  --_strong: var(--ad-cat-ocean-strong); }
+.ad-tone-indigo { --_soft: var(--ad-cat-indigo-soft); --_strong: var(--ad-cat-indigo-strong); }
+.ad-tone-tomato { --_soft: var(--ad-cat-tomato-soft); --_strong: var(--ad-cat-tomato-strong); }
+.ad-tone-mint   { --_soft: var(--ad-cat-mint-soft);   --_strong: var(--ad-cat-mint-strong); }
+.ad-tone-neutral{ --_soft: var(--ad-bg-muted);        --_strong: var(--ad-text-secondary); }
+
+/* ===================================================================== */
+/* Chip (web): small pill in a category tone                              */
+/* ===================================================================== */
+
+:where(.ad-chip) {
+  /* default tone; :where keeps it weaker than the .ad-tone-* classes */
+  --_soft: var(--ad-cat-grape-soft);
+  --_strong: var(--ad-cat-grape-strong);
+}
+.ad-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  align-items: center;
+  gap: var(--ad-space-1);
+  padding: var(--ad-space-1) var(--ad-space-3);
+  border-radius: var(--ad-radius-pill);
+  background: var(--_soft);
+  color: var(--_strong);
+  font: var(--ad-weight-label) var(--ad-type-label)/var(--ad-lh-label) var(--ad-font-body);
+  letter-spacing: var(--ad-tracking-label);
+  text-transform: uppercase;
+}
+
+/* ===================================================================== */
+/* Notice (web): status message. Colour always paired with a word or icon */
+/* ===================================================================== */
+
+.ad-notice {
+  --_soft: var(--ad-info-soft);
+  --_border: var(--ad-info-border);
+  --_strong: var(--ad-info);
+  display: flex;
+  gap: var(--ad-space-3);
+  padding: var(--ad-space-3) var(--ad-space-4);
+  border: var(--ad-border-width) solid var(--_border);
+  border-radius: var(--ad-radius-control);
+  background: var(--_soft);
+  color: var(--ad-text-primary);
+}
+.ad-notice > svg { color: var(--_strong); flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.ad-notice--success { --_soft: var(--ad-success-soft); --_border: var(--ad-success-border); --_strong: var(--ad-success); }
+.ad-notice--warning { --_soft: var(--ad-warning-soft); --_border: var(--ad-warning-border); --_strong: var(--ad-warning); }
+.ad-notice--danger  { --_soft: var(--ad-danger-soft);  --_border: var(--ad-danger-border);  --_strong: var(--ad-danger); }
+
+/* ===================================================================== */
+/* Divider                                                                 */
+/* ===================================================================== */
+
+.ad-divider { border: 0; border-top: var(--ad-border-width) solid var(--ad-border-subtle); margin: 0; }
+
+/* ===================================================================== */
+/* Reduced motion: no sink, no scale; only a dim confirms the press       */
+/* ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-btn,
+  .ad-card--interactive { transition: none; }
+  .ad-btn:active:not(:disabled),
+  .ad-card--interactive:active {
+    transform: none;
+    opacity: var(--ad-opacity-pressed);
+  }
+}

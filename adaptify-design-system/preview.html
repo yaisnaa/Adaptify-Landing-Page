@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id" class="ad-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptify Design System: preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Preview page layout only; not part of the design system. */
+    body { margin: 0; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: var(--ad-space-10) var(--ad-space-5) var(--ad-space-20); }
+    section { margin-top: var(--ad-space-16); }
+    section > .ad-label { display: block; margin-bottom: var(--ad-space-2); }
+    section > h2 { margin-bottom: var(--ad-space-6); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--ad-space-4); align-items: flex-start; }
+    .grid { display: grid; gap: var(--ad-space-4); grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .ramp { display: grid; grid-template-columns: 90px repeat(9, 1fr); gap: 4px; align-items: stretch; margin-bottom: 6px; }
+    .ramp b { font: 800 13px/1.2 var(--ad-font-body); align-self: center; color: var(--ad-text-secondary); }
+    .sw { border-radius: 10px; min-height: 58px; padding: 6px; display: flex; flex-direction: column; justify-content: flex-end;
+          font: 700 11px/1.25 var(--ad-font-body); border: 1px solid rgba(29,24,66,.08); }
+    .sw span { opacity: .9; }
+    .spec { font: 700 12px/1.3 var(--ad-font-body); color: var(--ad-ink-600); margin-top: 4px; }
+    .kani { width: 100%; height: auto; display: block; }
+    .kani-cell { text-align: center; }
+    .hero { position: relative; overflow: hidden; border-radius: var(--ad-radius-4xl); background: var(--ad-bg-surface);
+            border: 1px solid var(--ad-border-default); display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .hero__copy { padding: var(--ad-space-12); display: flex; flex-direction: column; gap: var(--ad-space-5); }
+    .hero__title { font: 800 52px/58px var(--ad-font-display); margin: 0; color: var(--ad-text-primary); letter-spacing: -0.5px; }
+    .hero__title em { font-style: normal; color: var(--ad-grape-600); }
+    .hero__art { align-self: stretch; background: url("assets/backgrounds/child-world.svg") bottom / cover no-repeat;
+                 display: flex; align-items: flex-end; justify-content: center; min-height: 380px; }
+    .hero__art img { width: 72%; max-width: 300px; margin-bottom: 8px; }
+    .demo-dark { background: var(--ad-bold-night-bg); border-radius: var(--ad-radius-card); padding: var(--ad-space-6); color: var(--ad-bold-night-secondary); }
+    .stack { display: flex; flex-direction: column; gap: var(--ad-space-3); max-width: 380px; }
+    .icon { width: 20px; height: 20px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero__copy { padding: var(--ad-space-8) var(--ad-space-6); }
+      .hero__title { font-size: 38px; line-height: 44px; }
+      .ramp { grid-template-columns: 60px repeat(9, 1fr); }
+      .sw span { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+
+  <p class="ad-label">Design system</p>
+  <h1 class="ad-display">Adaptify · Ceria</h1>
+  <p class="ad-body" style="max-width: 640px; margin-top: 8px;">
+    Semua nilai di halaman ini diambil dari theme aplikasi mobile. Buka file ini langsung di browser; tidak perlu build.
+  </p>
+
+  <!-- Example hero -------------------------------------------------- -->
+  <section>
+    <p class="ad-label">Contoh komposisi</p>
+    <h2 class="ad-section-title">Hero landing page</h2>
+    <div class="hero">
+      <div class="hero__copy">
+        <span class="ad-chip ad-tone-mango">Kelas 1–6 SD</span>
+        <h3 class="hero__title">Belajar yang <em>pas</em> untuk anakmu</h3>
+        <p class="ad-body" style="font-size:18px; line-height:28px;">Contoh teks. Ganti dengan copy final dari tim.</p>
+        <div class="row" style="align-items:center;">
+          <a class="ad-btn ad-btn--primary ad-btn--lg" href="#">Coba gratis
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ad-btn ad-btn--tertiary" href="#">Lihat cara kerjanya</a>
+        </div>
+      </div>
+      <div class="hero__art"><img src="assets/kani/kani-wave.svg" alt="Kani melambaikan tangan"></div>
+    </div>
+  </section>
+
+  <!-- Colour --------------------------------------------------------- -->
+  <section>
+    <p class="ad-label">Warna</p>
+    <h2 class="ad-section-title">Ramp warna</h2>
+    <div id="ramps"></div>
+    <p class="spec">Grape = aksi utama. Mango = main / anak (teks selalu ink). Ink = teks dan netral. Status selalu disertai kata atau ikon.</p>
+  </section>
+
+  <section>
+    <p class="ad-label">Warna</p>
+    <h2 class="ad-section-title">Bold surface (teks aman di atasnya)</h2>
+    <div class="grid" id="bolds"></div>
+  </section>
+
+  <!-- Type ------------------------------------------------------------ -->
+  <section>
+    <p class="ad-label">Tipografi</p>
+    <h2 class="ad-section-title">Baloo 2 untuk judul, Nunito untuk bacaan</h2>
+    <div class="stack" style="max-width: 720px; gap: 18px;">
+      <div><p class="ad-display">Display 34/40</p><p class="spec">.ad-display · Baloo 2 700</p></div>
+      <div><p class="ad-screen-title">Screen title 28/34</p><p class="spec">.ad-screen-title · Baloo 2 700</p></div>
+      <div><p class="ad-section-title">Section title 20/26</p><p class="spec">.ad-section-title · Baloo 2 700</p></div>
+      <div><p class="ad-item-title">Item title 18/24</p><p class="spec">.ad-item-title · Baloo 2 700</p></div>
+      <div><p class="ad-body">Body 16/24. Laporan singkat yang jujur tentang kemampuan anak, lalu rencana belajar yang pendek.</p><p class="spec">.ad-body · Nunito 500</p></div>
+      <div><p class="ad-body-small">Body small 14/20. Teks pendukung, keterangan, catatan kaki.</p><p class="spec">.ad-body-small · Nunito 500</p></div>
+      <div><p class="ad-label">Label 14/20 caps</p><p class="spec">.ad-label · Nunito 800, tracking 0.4</p></div>
+      <div><p class="ad-body">Teks dengan <a class="ad-link" href="#">tautan</a> di dalamnya.</p><p class="spec">.ad-link · grape 700</p></div>
+      <hr class="ad-divider">
+      <div><p class="ad-child-title">Child title 32/38</p><p class="spec">.ad-child-title · Baloo 2 800</p></div>
+      <div><p class="ad-child-body">Child body 18/26, untuk bagian yang bicara ke anak.</p><p class="spec">.ad-child-body · Baloo 2 600</p></div>
+    </div>
+  </section>
+
+  <!-- Buttons ---------------------------------------------------------- -->
+  <section>
+    <p class="ad-label">Komponen</p>
+    <h2 class="ad-section-title">Tombol (tekan untuk melihat efek "tenggelam")</h2>
+    <div class="row">
+      <button class="ad-btn ad-btn--primary">Primary</button>
+      <button class="ad-btn ad-btn--play">Play / anak</button>
+      <button class="ad-btn ad-btn--secondary">Secondary</button>
+      <button class="ad-btn ad-btn--tertiary">Tertiary</button>
+      <button class="ad-btn ad-btn--danger">Danger</button>
+      <button class="ad-btn ad-btn--primary" disabled>Disabled</button>
+    </div>
+    <div class="row" style="margin-top: 16px;">
+      <button class="ad-btn ad-btn--primary ad-btn--lg">Large primary</button>
+      <button class="ad-btn ad-btn--play ad-btn--lg">Large play</button>
+      <button class="ad-btn ad-btn--secondary ad-btn--icon" aria-label="Kembali">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <p class="spec">Satu tombol terisi per tampilan. Sekunder = outline, tersier = teks, danger selalu terakhir.</p>
+  </section>
+
+  <!-- Cards ------------------------------------------------------------- -->
+  <section>
+    <p class="ad-label">Komponen</p>
+    <h2 class="ad-section-title">Card</h2>
+    <div class="grid">
+      <div class="ad-card">
+        <span class="ad-icon-tile ad-tone-grape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l8 4 8-4v14l-8 4-8-4z"/></svg></span>
+        <h3 class="ad-card__title">Card</h3>
+        <p class="ad-card__text ad-body">Putih, border 1px, radius 20, tanpa bayangan.</p>
+      </div>
+      <div class="ad-card ad-card--tonal">
+        <h3 class="ad-card__title">Tonal</h3>
+        <p class="ad-card__text ad-body">Area tenang berwarna ink 100.</p>
+      </div>
+      <div class="ad-card ad-card--bold-grape">
+        <h3 class="ad-card__title">Bold grape</h3>
+        <p class="ad-card__text ad-body">Maks. satu per tampilan di bagian yang tenang.</p>
+      </div>
+      <div class="ad-card ad-card--selected">
+        <h3 class="ad-card__title">Selected</h3>
+        <p class="ad-card__text ad-body">Tint grape di atas ledge grape.</p>
+      </div>
+      <a class="ad-card ad-card--interactive" href="#">
+        <h3 class="ad-card__title">Interactive</h3>
+        <p class="ad-card__text ad-body">Turun sedikit saat ditekan.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Fields ------------------------------------------------------------ -->
+  <section>
+    <p class="ad-label">Komponen</p>
+    <h2 class="ad-section-title">Text field</h2>
+    <div class="grid">
+      <label class="ad-field">
+        <span class="ad-field__label">Email</span>
+        <input class="ad-field__input" type="email" placeholder="nama@email.com">
+        <span class="ad-field__help">Kami kirim tautan masuk ke email ini.</span>
+      </label>
+      <label class="ad-field ad-field--error">
+        <span class="ad-field__label">Nomor WhatsApp</span>
+        <input class="ad-field__input" value="08xx" aria-invalid="true">
+        <span class="ad-field__error">Nomor belum lengkap.</span>
+      </label>
+      <label class="ad-field">
+        <span class="ad-field__label">Nonaktif</span>
+        <input class="ad-field__input" placeholder="Tidak bisa diisi" disabled>
+      </label>
+    </div>
+  </section>
+
+  <!-- Icon tiles, chips, notices ------------------------------------------ -->
+  <section>
+    <p class="ad-label">Komponen</p>
+    <h2 class="ad-section-title">Icon tile, chip, notice</h2>
+    <div class="row" id="tiles"></div>
+    <div class="row" style="margin-top: 16px;" id="chips"></div>
+    <div class="stack" style="margin-top: 16px; max-width: 560px;">
+      <div class="ad-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="ad-body-small" style="color:inherit">Info: pesan netral.</span></div>
+      <div class="ad-notice ad-notice--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="ad-body-small" style="color:inherit">Berhasil: data tersimpan.</span></div>
+      <div class="ad-notice ad-notice--warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span class="ad-body-small" style="color:inherit">Perhatian: sesuatu perlu dicek.</span></div>
+      <div class="ad-notice ad-notice--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="ad-body-small" style="color:inherit">Gagal: coba lagi.</span></div>
+    </div>
+  </section>
+
+  <!-- Dark band -------------------------------------------------------------- -->
+  <section>
+    <p class="ad-label">Komposisi</p>
+    <h2 class="ad-section-title">Band gelap (footer / CTA akhir)</h2>
+    <div class="demo-dark">
+      <h3 class="ad-screen-title" style="color: var(--ad-bold-night-on)">Mulai hari ini</h3>
+      <p class="ad-body" style="color: inherit; margin: 6px 0 18px;">Di latar night 900, teks utama putih dan teks sekunder night 100.</p>
+      <button class="ad-btn ad-btn--play">Unduh aplikasi</button>
+    </div>
+  </section>
+
+  <!-- Kani -------------------------------------------------------------------- -->
+  <section>
+    <p class="ad-label">Karakter</p>
+    <h2 class="ad-section-title">Kani · 11 pose (SVG, 384×512)</h2>
+    <div class="grid" id="kani" style="grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));"></div>
+  </section>
+
+</main>
+<script>
+  // Preview helpers only.
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  const ramps = {
+    ink: [0, 50, 100, 200, 300, 500, 600, 700, 900], grape: [50, 100, 300, 500, 600, 700, 800], mango: [50, 100, 300, 500, 600, 700],
+    ocean: [50, 100, 300, 500, 600, 700], tomato: [100, 400, 600], mint: [50, 200, 600, 800], berry: [50, 200, 600, 800],
+    honey: [50, 200, 700, 900], indigo: [50, 200, 600, 800], night: [100, 700, 900, 950],
+  };
+  const lum = (hex) => { const c = hex.match(/\w\w/g).map((x) => { const s = parseInt(x, 16) / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const rampsEl = document.getElementById('ramps');
+  for (const [name, steps] of Object.entries(ramps)) {
+    const row = document.createElement('div'); row.className = 'ramp';
+    row.innerHTML = `<b>${name}</b>` + steps.map((s) => {
+      const hex = v(`--ad-${name}-${s}`); const fg = lum(hex) > 0.35 ? '#1D1842' : '#FFFFFF';
+      return `<div class="sw" style="background:${hex};color:${fg}" title="--ad-${name}-${s}">${s}<span>${hex}</span></div>`;
+    }).join('');
+    rampsEl.appendChild(row);
+  }
+  document.getElementById('bolds').innerHTML = ['grape', 'ink', 'indigo', 'ocean', 'mint', 'berry', 'tomato', 'honey', 'night', 'mango']
+    .map((c) => `<div class="ad-card ad-card--bold-${c}"><h3 class="ad-card__title">${c}</h3><p class="ad-card__text ad-body-small" style="color:inherit">.ad-card--bold-${c}</p></div>`).join('');
+  const glyph = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
+  const tones = ['grape', 'mango', 'ocean', 'indigo', 'tomato', 'mint', 'neutral'];
+  document.getElementById('tiles').innerHTML = tones.map((t) => `<span class="ad-icon-tile ad-icon-tile--lg ad-tone-${t}">${glyph}</span>`).join('')
+    + `<span class="ad-icon-tile ad-icon-tile--lg ad-icon-tile--selected ad-tone-grape">${glyph}</span><span class="ad-icon-tile ad-tone-ocean">${glyph}</span><span class="ad-icon-tile ad-icon-tile--sm ad-tone-mint">${glyph}</span>`;
+  document.getElementById('chips').innerHTML = tones.slice(0, 6).map((t) => `<span class="ad-chip ad-tone-${t}">${t}</span>`).join('');
+  document.getElementById('kani').innerHTML = ['wave', 'point', 'orient', 'think', 'cheer', 'offer', 'jump', 'sleep', 'leaf', 'goodbye', 'sit']
+    .map((p) => `<div class="ad-card kani-cell"><img class="kani" src="assets/kani/kani-${p}.svg" alt="Kani ${p}"><span class="ad-label">${p}</span></div>`).join('');
+</script>
+</body>
+</html>
