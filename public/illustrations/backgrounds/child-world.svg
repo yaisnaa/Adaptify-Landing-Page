@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Child world backdrop, same as ChildWorldBackdrop.tsx in the app: pale sky, sun, two clouds, three hills.
+       Use behind content (background-size: cover; background-position: bottom). Keep text on solid cards. -->
+  <defs>
+    <linearGradient id="cw-sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#E8F4FF"/>
+      <stop offset="1" stop-color="#CFE8FF"/>
+    </linearGradient>
+  </defs>
+  <rect fill="url(#cw-sky)" width="390" height="844"/>
+  <circle cx="330" cy="600" r="42" fill="#FFF7DC"/>
+  <circle cx="330" cy="600" r="26" fill="#FFECA8"/>
+  <path d="M0,20c0-9,8-15,16-13,3-8,11-12,19-9,6-6,18-4,21,5,8-1,14,5,14,12,0,5-4,9-9,9H8c-5,0-8-2-8-4Z" fill="#FFFFFF" opacity="0.9" transform="translate(24 560) scale(1)"/>
+  <path d="M0,20c0-9,8-15,16-13,3-8,11-12,19-9,6-6,18-4,21,5,8-1,14,5,14,12,0,5-4,9-9,9H8c-5,0-8-2-8-4Z" fill="#FFFFFF" opacity="0.75" transform="translate(200 628) scale(0.7)"/>
+  <path d="M0,700C80,668,170,664,250,684S360,708,390,694V844H0Z" fill="#A9E7C8" opacity="0.3"/>
+  <path d="M0,742C70,722,150,716,230,734S350,760,390,748V844H0Z" fill="#A9E7C8" opacity="0.55"/>
+  <path d="M0,786C100,764,190,766,280,782S370,796,390,792V844H0Z" fill="#A9E7C8" opacity="0.85"/>
+</svg>

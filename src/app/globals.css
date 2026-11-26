@@ -1,0 +1,83 @@
+@import "tailwindcss";
+/* Adaptify design system "Ceria" (sumber: /adaptify-design-system). Jangan edit file di folder itu dari sini;
+   override atau tambahan khusus web ditulis di file ini. */
+@import "../../adaptify-design-system/tailwind/tailwind-v4.css";
+@import "../../adaptify-design-system/tokens/tokens.css";
+
+/* Jangan scan dokumen & preview design system untuk class Tailwind. */
+@source not "../../adaptify-design-system";
+@source not "../../*.md";
+
+/* Font dimuat lewat next/font (layout.tsx), variabelnya disambungkan ke token design system. */
+@theme inline {
+  --font-display: var(--font-baloo), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+/* Token khusus website: skala desktop yang tidak ada di aplikasi mobile (design system README "Yang belum ada"). */
+@theme {
+  --text-hero: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--font-weight: 800;
+  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--font-weight: 700;
+  --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 700;
+  --text-stat: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --text-stat--line-height: 1;
+  --text-stat--font-weight: 800;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+  --text-lead--font-weight: 500;
+
+  --container-page: 1200px;
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+}
+
+:root {
+  --ad-font-display: var(--font-baloo), ui-rounded, system-ui, sans-serif;
+  --ad-font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* tinggi navbar sticky + jarak */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--ad-bg-surface);
+    color: var(--ad-text-primary);
+    font-family: var(--font-body);
+    font-weight: var(--ad-weight-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: var(--ad-border-width-focus) solid var(--ad-border-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--ad-grape-100);
+    color: var(--ad-ink-900);
+  }
+}
+
+/* Reduced motion: matikan animasi CSS non-esensial. Animasi JS dicek terpisah di komponen motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
