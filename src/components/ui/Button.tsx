@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { track } from "@vercel/analytics";
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, Play } from "@phosphor-icons/react";
 import type { AnalyticsEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,7 @@ export function Button({
   variant = "primary",
   size = "md",
   withArrow = false,
+  withPlayIcon = false,
   event,
   className,
 }: {
@@ -34,6 +35,8 @@ export function Button({
   variant?: Variant;
   size?: "md" | "lg";
   withArrow?: boolean;
+  /** Lingkaran grape dengan ikon play di depan label (pola "lihat cara kerjanya"). */
+  withPlayIcon?: boolean;
   event?: AnalyticsEvent;
   className?: string;
 }) {
@@ -47,10 +50,20 @@ export function Button({
         "transition-[transform,background-color,border-color,box-shadow] duration-200 ease-standard",
         filled && "rounded-control px-6 hover:-translate-y-0.5 active:translate-y-[3px]",
         filled && (size === "lg" ? "min-h-14 text-lg" : "min-h-12 text-base"),
+        !filled && "min-h-12",
+        withPlayIcon && "gap-3",
         VARIANTS[variant],
         className,
       )}
     >
+      {withPlayIcon && (
+        <span
+          aria-hidden
+          className="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-grape-600 text-white shadow-ledge-grape transition-transform duration-200 ease-standard group-hover:scale-105"
+        >
+          <Play size={20} weight="fill" />
+        </span>
+      )}
       {children}
       {withArrow && (
         <ArrowRight

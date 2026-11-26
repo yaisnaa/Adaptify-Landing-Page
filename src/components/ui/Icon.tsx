@@ -1,8 +1,11 @@
 import {
+  ChartLineUp,
   ChatCircleText,
   Compass,
   Plant,
+  ShieldCheck,
   Sliders,
+  Smiley,
   Target,
   UserFocus,
   UsersThree,
@@ -18,7 +21,10 @@ const ICONS = {
   compass: Compass,
   sliders: Sliders,
   plant: Plant,
-} satisfies Record<IconName, unknown>;
+  smiley: Smiley,
+  "chart-line-up": ChartLineUp,
+  "shield-check": ShieldCheck,
+}satisfies Record<IconName, unknown>;
 
 export function Icon({ name, size = 24, className }: { name: IconName; size?: number; className?: string }) {
   const Component = ICONS[name];

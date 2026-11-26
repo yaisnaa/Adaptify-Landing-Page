@@ -5,84 +5,92 @@
  * `id`, `number`, `theme` dan `viewEvent` adalah struktur (jangan diubah tanpa diskusi dengan Orang A).
  * Screenshot: taruh di `public/images/features/<id>.avif`, lalu isi `src`, `width`, `height`.
  */
-import { todo } from "./todo";
-import type { Feature } from "./types";
+import type { Feature, ImageAsset } from "./types";
 
-const screen = (alt: string) => ({ src: null, alt, width: 1080, height: 2340 });
+/** Screenshot belum tersedia → UI menampilkan placeholder. Ganti per fitur dengan objek gambar lengkap saat file siap. */
+const screen = (alt: string): ImageAsset => ({ src: null, alt, width: 1080, height: 2340 });
 
 export const featuresSection = {
-  title: todo("Judul section fitur (opsional, boleh pakai transisi Bridge)"),
-  closingLine: todo("End-of-section line (Copy Deck setelah Feature 07)"),
+  /** Copy usulan (tidak ada di Copy Deck) — perlu review tim. */
+  title: "Tujuh langkah Adaptify mendampingi belajar anak.",
+  closingLine: "Satu perjalanan belajar untuk anak. Satu gambaran yang jelas untuk orang tua.",
 };
 
 export const features: Feature[] = [
   {
     id: "diagnostic",
     number: "01",
-    label: todo("Label fitur 01"),
-    title: todo("Judul fitur 01"),
-    description: todo("Deskripsi fitur 01"),
-    image: screen(todo("Alt screenshot diagnostic anak")),
+    label: "Kenali Kemampuan",
+    title: "Mulai dari memahami, bukan menebak.",
+    description:
+      "Adaptify membantu memetakan kemampuan awal anak sehingga perjalanan belajar dimulai dari apa yang benar-benar mereka butuhkan. Hasil evaluasi digunakan untuk memahami area yang sudah kuat dan area yang masih membutuhkan perhatian.",
+    image: screen("Tampilan evaluasi kemampuan awal anak di Adaptify"),
     theme: "understand",
     viewEvent: "feature_01_view",
   },
   {
     id: "learning-path",
     number: "02",
-    label: todo("Label fitur 02"),
-    title: todo("Judul fitur 02"),
-    description: todo("Deskripsi fitur 02"),
-    image: screen(todo("Alt screenshot learning path")),
+    label: "Belajar Sesuai Kebutuhan",
+    title: "Setiap anak punya perjalanan belajarnya sendiri.",
+    description:
+      "Adaptify membantu mengarahkan aktivitas belajar berdasarkan kebutuhan dan perkembangan anak, bukan memberikan pengalaman yang sama kepada semua pengguna.",
+    image: screen("Tampilan jalur belajar yang disesuaikan dengan kebutuhan anak"),
     theme: "understand",
     viewEvent: "feature_02_view",
   },
   {
     id: "practice",
     number: "03",
-    label: todo("Label fitur 03"),
-    title: todo("Judul fitur 03"),
-    description: todo("Deskripsi fitur 03"),
-    image: screen(todo("Alt screenshot latihan")),
+    label: "Latihan Terarah",
+    title: "Bukan lebih banyak soal. Lebih tepat soal.",
+    description:
+      "Setiap latihan memiliki tujuan yang jelas untuk membantu anak memperkuat kemampuan tertentu sehingga waktu belajar digunakan pada area yang memang perlu dikembangkan.",
+    image: screen("Tampilan latihan soal terarah untuk anak"),
     theme: "understand",
     viewEvent: "feature_03_view",
   },
   {
     id: "child-mode",
     number: "04",
-    label: todo("Label fitur 04"),
-    title: todo("Judul fitur 04"),
-    description: todo("Deskripsi fitur 04"),
-    image: screen(todo("Alt screenshot Child Mode")),
+    label: "Child Mode",
+    title: "Dibuat untuk anak, bukan sekadar dipakai oleh anak.",
+    description:
+      "Child Mode memberikan pengalaman yang sederhana, ramah, dan mudah dipahami sehingga anak dapat fokus pada aktivitas belajar tanpa dibebani informasi yang tidak mereka perlukan.",
+    image: screen("Tampilan beranda Child Mode Adaptify"),
     theme: "child",
     viewEvent: "feature_04_view",
   },
   {
     id: "checkpoint",
     number: "05",
-    label: todo("Label fitur 05"),
-    title: todo("Judul fitur 05"),
-    description: todo("Deskripsi fitur 05"),
-    image: screen(todo("Alt screenshot checkpoint")),
+    label: "Checkpoint Berkala",
+    title: "Tidak hanya selesai belajar. Pastikan mereka berkembang.",
+    description:
+      "Checkpoint berkala membantu melihat perubahan pemahaman anak setelah menjalani aktivitas belajar, sehingga perkembangan tidak hanya dinilai dari banyaknya tugas yang selesai.",
+    image: screen("Tampilan checkpoint berkala untuk melihat perubahan pemahaman anak"),
     theme: "child",
     viewEvent: "feature_05_view",
   },
   {
     id: "parent-insight",
     number: "06",
-    label: todo("Label fitur 06"),
-    title: todo("Judul fitur 06"),
-    description: todo("Deskripsi fitur 06"),
-    image: screen(todo("Alt screenshot parent progress")),
+    label: "Parent Insight",
+    title: "Dari aktivitas belajar menjadi insight yang berarti.",
+    description:
+      "Orang tua tidak perlu membaca angka dan grafik yang rumit. Adaptify menerjemahkan perkembangan belajar menjadi informasi yang lebih mudah dipahami dan digunakan.",
+    image: screen("Tampilan ringkasan perkembangan belajar anak di Parent Mode"),
     theme: "parent",
     viewEvent: "feature_06_view",
   },
   {
     id: "actionable-guidance",
     number: "07",
-    label: todo("Label fitur 07"),
-    title: todo("Judul fitur 07"),
-    description: todo("Deskripsi fitur 07"),
-    image: screen(todo("Alt screenshot actionable guidance")),
+    label: "Langkah Berikutnya",
+    title: "Bukan hanya tahu hasilnya. Tahu apa yang harus dilakukan berikutnya.",
+    description:
+      "Adaptify membantu orang tua memahami kapan anak membutuhkan dukungan dan memberikan langkah sederhana yang dapat dilakukan untuk mendampingi proses belajarnya.",
+    image: screen("Tampilan saran langkah berikutnya untuk orang tua di Adaptify"),
     theme: "parent",
     viewEvent: "feature_07_view",
   },

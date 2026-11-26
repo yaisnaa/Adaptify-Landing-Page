@@ -51,7 +51,16 @@ export type IconName =
   | "link"
   | "compass"
   | "sliders"
-  | "plant";
+  | "plant"
+  | "smiley"
+  | "chart-line-up"
+  | "shield-check";
+
+/** Item highlight singkat (ikon + teks tebal 2 baris), dipakai di bar bawah hero. */
+export type HighlightItem = {
+  icon: IconName;
+  title: string;
+};
 
 /** Tiga fase visual feature (Technical Stack §14). */
 export type FeatureTheme = "understand" | "child" | "parent";

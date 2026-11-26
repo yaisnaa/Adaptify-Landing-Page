@@ -16,9 +16,9 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.name,
-    legalName: site.organization.legalName,
     url: site.url,
-    sameAs: site.organization.sameAs,
+    ...(site.organization.legalName && { legalName: site.organization.legalName }),
+    ...(site.organization.sameAs.length > 0 && { sameAs: site.organization.sameAs }),
   };
 
   return (

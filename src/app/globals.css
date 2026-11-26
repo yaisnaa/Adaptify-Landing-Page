@@ -80,4 +80,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  /* Elemen animasi Motion (Reveal, HeroAnimation) langsung tampil di posisi akhir. */
+  [data-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

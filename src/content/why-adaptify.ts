@@ -1,13 +1,29 @@
 /** Section 10 — Why Adaptify. Pemilik isi: Orang B. Sumber: Copy Deck "Why Adaptify", Handoff §10. */
-import { todo } from "./todo";
 import type { ValueItem } from "./types";
 
 export const whyAdaptify = {
-  title: todo("Headline Why Adaptify"),
+  title: "Karena belajar bukan hanya tentang menyelesaikan soal.",
   values: [
-    { title: todo("Value 1 judul"), description: todo("Value 1 deskripsi"), icon: "user-focus" },
-    { title: todo("Value 2 judul"), description: todo("Value 2 deskripsi"), icon: "target" },
-    { title: todo("Value 3 judul"), description: todo("Value 3 deskripsi"), icon: "chat-insight" },
-    { title: todo("Value 4 judul"), description: todo("Value 4 deskripsi"), icon: "link" },
+    {
+      title: "Personal, bukan seragam",
+      description: "Perjalanan belajar menyesuaikan kebutuhan masing-masing anak.",
+      icon: "user-focus",
+    },
+    {
+      title: "Terarah, bukan sekadar lebih banyak",
+      description: "Setiap aktivitas memiliki tujuan yang jelas dalam perkembangan kemampuan anak.",
+      icon: "target",
+    },
+    {
+      title: "Mudah dipahami orang tua",
+      description: "Informasi belajar diterjemahkan menjadi insight yang relevan, bukan sekadar angka.",
+      icon: "chat-insight",
+    },
+    {
+      title: "Menghubungkan anak dan orang tua",
+      description:
+        "Anak mendapatkan ruang belajar yang sesuai, sementara orang tua tetap dapat terlibat tanpa harus menjadi guru kedua.",
+      icon: "link",
+    },
   ] satisfies ValueItem[],
 };

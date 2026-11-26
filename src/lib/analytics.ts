@@ -3,6 +3,7 @@ export const ANALYTICS_EVENTS = [
   "hero_primary_cta_click",
   "hero_secondary_cta_click",
   "nav_cta_click",
+  "nav_secondary_cta_click",
   "feature_01_view",
   "feature_02_view",
   "feature_03_view",

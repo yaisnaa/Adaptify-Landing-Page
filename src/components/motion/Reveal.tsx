@@ -1,11 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { DURATION, EASE, REVEAL_OFFSET } from "@/lib/animation";
 
 /**
  * Level 2 motion: fade + geser kecil saat masuk viewport. Sekali jalan, tidak berulang.
- * Dengan reduced motion, konten langsung tampil (tidak ada animasi).
+ *
+ * Reduced motion: JANGAN bercabang di render (server tidak tahu preferensi pengguna → hydration mismatch
+ * dan konten tertinggal di opacity 0). Atribut `data-motion` dipaksa tampil statis lewat CSS di globals.css.
  */
 export function Reveal({
   children,
@@ -16,11 +18,9 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
+      data-motion
       className={className}
       initial={{ opacity: 0, y: REVEAL_OFFSET, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}

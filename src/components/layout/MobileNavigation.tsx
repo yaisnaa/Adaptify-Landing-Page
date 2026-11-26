@@ -6,7 +6,15 @@ import type { Cta, NavLink } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 
 /** Menu navigasi untuk layar < 1024px. Tutup dengan Escape atau saat link dipilih. */
-export function MobileNavigation({ links, cta }: { links: NavLink[]; cta: Cta }) {
+export function MobileNavigation({
+  links,
+  cta,
+  secondaryCta,
+}: {
+  links: NavLink[];
+  cta: Cta;
+  secondaryCta: Cta | null;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -48,9 +56,16 @@ export function MobileNavigation({ links, cta }: { links: NavLink[]; cta: Cta })
               </li>
             ))}
           </ul>
-          <Button href={cta.href} event="nav_cta_click" className="mt-5 w-full">
-            {cta.label}
-          </Button>
+          <div className="mt-5 flex flex-col gap-3">
+            {secondaryCta && (
+              <Button href={secondaryCta.href} variant="secondary" event={secondaryCta.event} className="w-full">
+                {secondaryCta.label}
+              </Button>
+            )}
+            <Button href={cta.href} event="nav_cta_click" className="w-full">
+              {cta.label}
+            </Button>
+          </div>
         </nav>
       )}
     </div>

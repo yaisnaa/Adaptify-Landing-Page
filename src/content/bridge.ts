@@ -1,15 +1,13 @@
 /** Section 04 — Adaptify sebagai jembatan. Pemilik isi: Orang B. Sumber: Copy Deck "Bridge", Handoff §8 Section 04. */
-import { todo } from "./todo";
-
 export const bridge = {
-  title: todo("Headline bridge"),
+  title: "Dari belajar tanpa arah, menjadi perjalanan yang memahami kebutuhan anak.",
   without: {
-    label: todo("Label 'Tanpa Adaptify'"),
-    steps: [todo("Langkah 1"), todo("Langkah 2"), todo("Langkah 3"), todo("Langkah 4")],
+    label: "Tanpa Adaptify",
+    steps: ["Belajar", "Soal", "Nilai", "Orang tua melihat hasil"],
   },
   with: {
-    label: todo("Label 'Dengan Adaptify'"),
-    steps: [todo("Langkah 1"), todo("Langkah 2"), todo("Langkah 3"), todo("Langkah 4"), todo("Langkah 5")],
+    label: "Dengan Adaptify",
+    steps: ["Kenali", "Sesuaikan", "Latih", "Pantau", "Bertindak"],
   },
-  transitionLine: todo("Kalimat transisi ke Features"),
+  transitionLine: "Begini cara Adaptify mendampingi proses belajar anak.",
 };

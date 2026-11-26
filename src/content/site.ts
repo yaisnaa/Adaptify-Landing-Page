@@ -13,61 +13,74 @@ export const site = {
   locale: "id_ID",
 
   seo: {
-    title: todo("Judul halaman (Tech Stack §22)"),
-    description: todo("Meta description (Tech Stack §22)"),
+    title: "Adaptify | Belajar Sesuai Kebutuhan Anak",
+    description:
+      "Adaptify membantu anak belajar sesuai kebutuhannya dan membantu orang tua memahami perkembangan serta langkah belajar berikutnya.",
+    /** Gambar OG dibuat Orang A (1200×630) → public/images/og/og-image.png, lalu isi `src`. */
     ogImage: {
       src: null,
-      alt: todo("Alt text gambar OpenGraph"),
+      alt: "Adaptify — Disukai Anak, Dipercaya Orang Tua.",
       width: 1200,
       height: 630,
     } satisfies ImageAsset,
   },
 
   nav: [
-    { label: todo("Nav: Cara Kerja"), href: anchor(ANCHORS.howItWorks) },
-    { label: todo("Nav: Fitur"), href: anchor(ANCHORS.features) },
-    { label: todo("Nav: Mengapa Adaptify"), href: anchor(ANCHORS.whyAdaptify) },
+    { label: "Cara Kerja", href: anchor(ANCHORS.howItWorks) },
+    { label: "Fitur", href: anchor(ANCHORS.features) },
+    { label: "Mengapa Adaptify", href: anchor(ANCHORS.whyAdaptify) },
   ] satisfies NavLink[],
 
-  /** CTA utama dipakai di navbar, hero dan closing. Label & tujuan mengikuti status produk (Handoff §25). */
+  /**
+   * CTA utama dipakai di navbar, hero dan closing.
+   * Label & tujuan WAJIB mengikuti status produk (Handoff §25): jangan pakai "Mulai" kalau tujuannya belum aktif.
+   * Kalau produk belum public, ganti label ke "Gabung Waitlist" / "Ikuti Perkembangan Adaptify".
+   */
   primaryCta: {
-    label: todo("Label CTA utama, sesuai status produk"),
-    href: todo("URL tujuan CTA utama"),
+    label: "Mulai dengan Adaptify",
+    href: todo("URL tujuan CTA utama (tunggu keputusan status produk)"),
   } satisfies Cta,
 
+  /**
+   * Tombol outline di navbar, di sebelah CTA utama (contoh: "Masuk").
+   * `null` = belum ada halaman tujuan, tombol disembunyikan (tidak boleh link mati).
+   */
+  navSecondaryCta: null as Cta | null,
+
   footer: {
-    description: todo("Deskripsi footer (Copy Deck: Footer Description)"),
+    description:
+      "Adaptify adalah pendamping belajar yang membantu anak belajar sesuai kebutuhannya dan orang tua memahami perkembangannya.",
     columns: [
       {
-        title: todo("Judul kolom Produk"),
+        title: "Produk",
         links: [
-          { label: todo("Cara Kerja"), href: anchor(ANCHORS.howItWorks) },
-          { label: todo("Fitur"), href: anchor(ANCHORS.features) },
+          { label: "Cara Kerja", href: anchor(ANCHORS.howItWorks) },
+          { label: "Fitur", href: anchor(ANCHORS.features) },
         ],
       },
       {
-        title: todo("Judul kolom Perusahaan"),
-        // href null = halaman belum ada, link disembunyikan otomatis.
+        title: "Perusahaan",
+        // href null = halaman belum ada, link disembunyikan otomatis. Isi URL saat halamannya sudah live.
         links: [
-          { label: todo("Tentang Kami"), href: null },
-          { label: todo("Kontak"), href: null },
-          { label: todo("FAQ"), href: null },
+          { label: "Tentang Kami", href: null },
+          { label: "Kontak", href: null },
+          { label: "FAQ", href: null },
         ],
       },
       {
-        title: todo("Judul kolom Legal"),
+        title: "Legal",
         links: [
-          { label: todo("Privacy Policy"), href: null },
-          { label: todo("Terms of Service"), href: null },
+          { label: "Kebijakan Privasi", href: null },
+          { label: "Syarat & Ketentuan", href: null },
         ],
       },
     ] satisfies FooterColumn[],
-    copyright: todo("Baris copyright"),
+    copyright: "© 2026 Adaptify. All rights reserved.",
   },
 
-  /** Data JSON-LD Organization (Tech Stack §22). Isi hanya data yang benar. */
+  /** Data JSON-LD Organization (Tech Stack §22). Isi hanya data yang benar; null/[] = tidak dicantumkan. */
   organization: {
-    legalName: todo("Nama organisasi"),
+    legalName: null as string | null,
     sameAs: [] as string[],
   },
 };
