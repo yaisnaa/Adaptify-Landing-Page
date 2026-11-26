@@ -21,11 +21,30 @@ const C = {
   white: "#FFFFFF",
 };
 const line = (w = 3.5) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-const dots = (list) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.ink200}"/>`).join("");
+/**
+ * Titik dekorasi yang mengambang pelan di sekitar ilustrasi (CSS di dalam SVG → tetap jalan lewat <img>).
+ * Tiap titik punya lintasan, durasi, dan jeda sendiri supaya tidak bergerak serempak.
+ */
+const FLOAT_PATHS = ["dot-a", "dot-b", "dot-c"];
+const dots = (list) =>
+  list
+    .map(
+      ([x, y, r], i) =>
+        `<circle class="dot" cx="${x}" cy="${y}" r="${r}" fill="${C.ink200}" style="animation-name:${FLOAT_PATHS[i % 3]};animation-duration:${4.2 + i * 0.9}s;animation-delay:-${i * 1.3}s"/>`,
+    )
+    .join("");
+const floatStyle =
+  `<style>` +
+  `.dot{transform-box:fill-box;transform-origin:center;animation-timing-function:ease-in-out;animation-iteration-count:infinite}` +
+  `@keyframes dot-a{0%,100%{transform:translate(0,0)}25%{transform:translate(4px,-6px)}50%{transform:translate(0,-9px)}75%{transform:translate(-4px,-4px)}}` +
+  `@keyframes dot-b{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,-4px)}50%{transform:translate(-2px,-8px)}75%{transform:translate(4px,-3px)}}` +
+  `@keyframes dot-c{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(3px,-7px) scale(1.12)}66%{transform:translate(-3px,-5px) scale(.92)}}` +
+  `@media (prefers-reduced-motion:reduce){.dot{animation:none}}` +
+  `</style>`;
 const check = (x, y) =>
   `<path d="M${x - 4} ${y}l3 3 5-6" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
 const svg = (title, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" aria-hidden="true"><title>${title}</title>${body}</svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" aria-hidden="true"><title>${title}</title>${floatStyle}${body}</svg>\n`;
 
 // 1) Kuis Awal — lembar kuis miring dengan centang + pensil
 const quiz = svg(
