@@ -27,7 +27,7 @@ const dx = 66,
 svg = svg.replace(/(<path d="m375\.4 292c[^"]*"[^>]*\/>)/, `<g transform="translate(${dx} ${dy})">$1`);
 svg = svg.replace(/(<path d="m370\.6 301\.2l[^"]*"[^>]*\/>)/, `$1</g>`);
 
-// 2) Anak, digambar di belakang Kani supaya lengan Kani berada di depannya.
+// 2) Anak, digambar DI DEPAN Kani: lengan dan cakar Kani berada di belakang punggung anak.
 const child = `
 <g id="child" transform="translate(378 481) scale(1.06) translate(-452 -481)">
   <ellipse cx="452" cy="481" rx="66" ry="8" fill="${INK}" opacity="0.12"/>
@@ -44,12 +44,14 @@ const child = `
   <path d="M404 360c0-14 12-24 26-24h44c14 0 26 10 26 24v70c0 6-4 10-10 10h-76c-6 0-10-4-10-10z" fill="${SHIRT}" stroke-width="4.2" ${ln}/>
   <path d="M410 416h84" fill="none" stroke="${SHIRT_SHADE}" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
   <path d="M434 338c4 10 30 10 36 0" fill="none" stroke-width="4.2" ${ln}/>
-  <!-- lengan jauh (terangkat, bersemangat) -->
+  <!-- lengan jauh (terangkat, melambai). Bahu (492,366) = pojok kiri-bawah bbox grup → poros putar. -->
+  <g class="wave-arm">
   <path d="M492 366L522 330L534 290" fill="none" stroke="${INK}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M492 366L516 337" fill="none" stroke="${SHIRT}" stroke-width="20" stroke-linecap="round"/>
   <path d="M523 326L533 293" fill="none" stroke="${SKIN}" stroke-width="20" stroke-linecap="round"/>
   <circle cx="535" cy="281" r="15" fill="${SKIN}" stroke-width="4.2" ${ln}/>
   <path d="M528 276c4-3 10-3 14 0" fill="none" stroke="${SKIN_SHADE}" stroke-width="3" stroke-linecap="round"/>
+  </g>
   <!-- leher, telinga, kepala -->
   <path d="M440 318h24v24h-24z" fill="${SKIN_SHADE}"/>
   <circle cx="401" cy="294" r="12" fill="${SKIN}" stroke-width="4.2" ${ln}/>
@@ -69,12 +71,21 @@ const child = `
   <path d="M445 321c3-3 11-3 14 0c-3 3-11 3-14 0z" fill="#FF7A63"/>
 </g>`;
 
-// Sisipkan anak tepat setelah <defs>…</defs> (sebelum bayangan & tubuh Kani).
-svg = svg.replace("</defs>", `</defs>${child}`);
+// Sisipkan anak setelah seluruh tubuh Kani (paling depan).
+svg = svg.replace(/<\/svg>\s*$/, `${child}</svg>`);
+
+// Animasi lambaian tangan anak: 3 kali, sekali jalan, mulai setelah ilustrasi selesai naik di hero (~1,2 dtk).
+// Ditanam di SVG karena ilustrasi dipakai sebagai <img>. Mati untuk prefers-reduced-motion.
+const waveStyle = `<style>
+.wave-arm{transform-box:fill-box;transform-origin:0% 100%;animation:kani-hug-wave 1.8s ease-in-out 1.2s 1 both}
+@keyframes kani-hug-wave{0%,100%{transform:rotate(0)}15%,45%,75%{transform:rotate(14deg)}30%,60%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.wave-arm{animation:none}}
+</style>`;
+svg = svg.replace("</defs>", `</defs>${waveStyle}`);
 
 // 3) Kanvas lebih lebar untuk memuat anak.
 svg = svg
-  .replace('viewBox="0 0 384 512" width="384" height="512"', 'viewBox="0 0 500 512" width="500" height="512"')
+  .replace('viewBox="0 0 384 512" width="384" height="512"', 'viewBox="0 0 524 512" width="524" height="512"')
   .replace('aria-label="Kani, offer"', 'aria-label="Kani merangkul seorang anak"');
 
 writeFileSync(out, svg);

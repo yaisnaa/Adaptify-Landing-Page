@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { DURATION, EASE, MEDIA } from "@/lib/animation";
+import { EASE, MEDIA } from "@/lib/animation";
 
 /**
  * Level 3 motion untuk ilustrasi hero (Technical Stack §12):
- * - initial load: ilustrasi naik + fade in;
+ * - initial load: ilustrasi muncul dari bawah (naik dari balik tepi bawah hero);
  * - pointer (desktop + mouse saja): geser 2–6px dan rotasi ±1°.
  * Reduced motion = posisi statis.
  */
@@ -50,9 +50,10 @@ export function HeroAnimation({ children, className }: { children: React.ReactNo
     <motion.div
       data-motion
       className={className}
-      initial={{ opacity: 0, y: 32 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: DURATION.story, ease: EASE.fluid, delay: 0.25 }}
+      // Muncul dari bawah: naik dari balik tepi bawah hero (terpotong overflow section). Tanpa fade.
+      initial={{ y: "100%" }}
+      animate={{ y: 0 }}
+      transition={{ duration: 1, ease: EASE.fluid, delay: 0.15 }}
     >
       <motion.div style={{ x, y, rotate }}>{children}</motion.div>
     </motion.div>

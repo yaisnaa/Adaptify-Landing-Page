@@ -1,56 +1,48 @@
-/**
- * Section 11 — "Mengapa Ini Penting" (external evidence).
- * Pemilik isi: Orang B. Sumber: Handoff §11 dan §43.
- *
- * PENTING: angka hanya dari sumber eksternal yang sudah diverifikasi. Baca caveat di Handoff §11
- * sebelum mengubah wording. Tidak ada testimonial atau metrik internal (Handoff §12, §26).
- */
-import type { EvidenceItem } from "./types";
+import type { EvidenceSource } from "./types";
 
 export const evidenceSection = {
-  title: "Mengapa Ini Penting",
-  closingStatement:
-    "Tantangannya bukan membuat orang tua menjadi guru kedua. Tantangannya adalah memberikan informasi yang tepat agar mereka tahu kapan dan bagaimana membantu.",
-  followUp:
-    "Adaptify dibangun untuk menghubungkan proses belajar anak dengan insight yang dapat dipahami dan ditindaklanjuti oleh orang tua.",
+  title: "Kenapa Adaptify mulai dari kuis awal?",
+  description:
+    "Anak di tingkat kelas yang sama bisa punya kemampuan matematika yang berbeda. Kuis awal membantu mengenali keterampilan yang perlu dilatih terlebih dahulu.",
+  distribution: {
+    title: "Sebaran kemampuan matematika murid kelas 3 dalam studi INOVASI",
+    levels: [
+      { label: "Tingkat 1", share: 10 },
+      { label: "Tingkat 2", share: 19 },
+      { label: "Tingkat 3", share: 39 },
+      { label: "Tingkat 4", share: 32 },
+    ],
+    note: "Dalam studi ini, tingkat 4 mencapai atau melampaui tolok ukur numerasi kelas awal. Grafik ini mencakup 6.123 murid kelas 3 dalam sampel studi.",
+    source: {
+      label: "INOVASI, Studi Kesenjangan Pembelajaran 1, Gambar 4 (2022)",
+      url: "https://www.inovasi.or.id/wp-content/uploads/2022/05/2022_beyond-letters-numbers-covid-19-pandemic-foundational-literacy-numeracy-indonesia_inovasi.pdf#page=20",
+      verifiedAt: "2026-11-27",
+    } satisfies EvidenceSource,
+  },
+  examples: {
+    title: "Bagaimana ini terlihat saat anak belajar di rumah?",
+    description:
+      "Bayangkan dua anak di tingkat kelas yang sama. Jawaban kuis mereka bisa mengarah ke fokus latihan yang berbeda.",
+    items: [
+      {
+        title: "Mengenali pecahan senilai",
+        description: "Anak pertama masih perlu melihat mengapa 1/2 dan 2/4 menunjukkan bagian yang sama besar.",
+      },
+      {
+        title: "Membandingkan pecahan",
+        description:
+          "Anak kedua sudah mengenali pecahan senilai, tetapi masih perlu berlatih menentukan mana yang lebih besar, 2/3 atau 3/4.",
+      },
+    ],
+  },
+  followUp: {
+    title: "Bantuan belajar bisa dimulai dari keterampilan yang perlu diperkuat",
+    description:
+      "Dalam eksperimen di India, program Pratham mendampingi murid kelas 3 dan 4 yang tertinggal untuk melatih keterampilan dasar. Nilai tes meningkat, terutama pada murid dengan kemampuan awal paling rendah.",
+    source: {
+      label: "Banerjee dkk., evaluasi program Pratham (2007)",
+      url: "https://economics.mit.edu/sites/default/files/publications/Remedying%20Education%20Evidence%20from%20Two%20Randomized%20E_0.pdf",
+      verifiedAt: "2026-11-27",
+    } satisfies EvidenceSource,
+  },
 };
-
-export const evidence: EvidenceItem[] = [
-  {
-    id: "numeracy",
-    value: "62,6%",
-    description: "siswa sekolah dasar Indonesia mencapai kompetensi numerasi minimum pada 2024.",
-    source: {
-      label: "UNICEF, Indonesia Country Programme Document 2026–2030",
-      url: "https://www.unicef.org/executiveboard/media/32536/file/2025-PL10-Indonesia-CPD-EN-2025-07-03-advance-copy.pdf",
-      verifiedAt: "2026-11-26",
-    },
-    internalCaveat: "Jangan ditulis ulang menjadi '37,4% gagal'. Pakai wording 'mencapai/belum mencapai kompetensi minimum'.",
-  },
-  {
-    id: "learning-loss",
-    value: "11,2 bulan",
-    description:
-      "estimasi kehilangan keterampilan matematika siswa kelas 4 Indonesia pada 2023 dibandingkan siswa kelas 4 pada 2019 dalam studi World Bank.",
-    source: {
-      label: "World Bank, Indonesia Economic Prospects (Juni 2023)",
-      url: "https://www.worldbank.org/en/country/indonesia/publication/indonesia-economic-prospects-iep-june-2023-the-invisible-toll-of-covid-19-on-learning",
-      verifiedAt: "2026-11-26",
-    },
-    internalCaveat:
-      "Perbandingan cohort 2019 vs 2023 (learning loss pascapandemi). Jangan klaim anak tertinggal 11,2 bulan saat ini atau Adaptify memulihkannya.",
-  },
-  {
-    id: "parent-involvement",
-    value: "43%",
-    description:
-      "siswa Indonesia dalam PISA 2022 berada di sekolah yang kepala sekolahnya melaporkan setidaknya separuh keluarga secara proaktif membahas perkembangan anak dengan guru.",
-    source: {
-      label: "OECD, PISA 2022 Country Note: Indonesia",
-      url: "https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/indonesia_c2e1ae0e-en.html",
-      verifiedAt: "2026-11-26",
-    },
-    internalCaveat:
-      "Asosiasi, bukan kausalitas. PISA mengukur siswa usia 15 tahun: pakai sebagai konteks keterlibatan keluarga, bukan bukti tentang anak SD Adaptify.",
-  },
-];

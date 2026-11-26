@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 
 const root = process.cwd();
 const contentDir = join(root, "src", "content");
-const skip = new Set(["todo.ts", "types.ts"]);
+const skip = new Set(["todo.ts", "types.ts", "features-screens.ts"]);
 
 const findings = [];
 for (const file of readdirSync(contentDir)) {

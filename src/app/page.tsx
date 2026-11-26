@@ -1,16 +1,15 @@
 import { site } from "@/content/site";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { Bridge } from "@/sections/Bridge";
 import { ClosingCTA } from "@/sections/ClosingCTA";
 import { Evidence } from "@/sections/Evidence";
+import { FAQ } from "@/sections/FAQ";
 import { Features } from "@/sections/Features";
 import { Hero } from "@/sections/Hero";
-import { Intro } from "@/sections/Intro";
-import { Problem } from "@/sections/Problem";
+import { Highlights } from "@/sections/Highlights";
 import { WhyAdaptify } from "@/sections/WhyAdaptify";
 
-/** Urutan section mengikuti Information Architecture final (Handoff §7). */
+/** Urutan section mengikuti konten terbaru (branch ozan/pengisian-konten). */
 export default function Home() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -32,12 +31,11 @@ export default function Home() {
       <Navbar />
       <main id="konten">
         <Hero />
-        <Problem />
-        <Intro />
-        <Bridge />
+        <Highlights />
         <Features />
         <WhyAdaptify />
         <Evidence />
+        <FAQ />
         <ClosingCTA />
       </main>
       <Footer />

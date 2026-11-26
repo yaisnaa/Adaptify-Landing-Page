@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="370 214 186 278" width="186" height="278" role="img" aria-label="Seorang anak melambai">
+  <ellipse cx="452" cy="481" rx="66" ry="8" fill="#1D1842" opacity="0.12"/>
+  <path d="M424 418h26v50h-26z" fill="#3B4FC4" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M454 418h26v50h-26z" fill="#3B4FC4" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M412 476c0-9 7-14 16-14h20c3 0 5 2 5 5v9z" fill="#22136B" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 476c0-9-7-14-16-14h-20c-3 0-5 2-5 5v9z" fill="#22136B" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M410 366L396 404L400 438" fill="none" stroke="#1D1842" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410 366L398 398" fill="none" stroke="#FFC21F" stroke-width="20" stroke-linecap="round"/>
+  <path d="M398 404L400 438" fill="none" stroke="#F6C29B" stroke-width="20" stroke-linecap="round"/>
+  <path d="M404 360c0-14 12-24 26-24h44c14 0 26 10 26 24v70c0 6-4 10-10 10h-76c-6 0-10-4-10-10z" fill="#FFC21F" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410 416h84" fill="none" stroke="#E89C00" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M434 338c4 10 30 10 36 0" fill="none" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M492 366L522 330L534 290" fill="none" stroke="#1D1842" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 366L516 337" fill="none" stroke="#FFC21F" stroke-width="20" stroke-linecap="round"/>
+  <path d="M523 326L534 290" fill="none" stroke="#F6C29B" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="535" cy="281" r="15" fill="#F6C29B" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M440 318h24v24h-24z" fill="#E9A77E"/>
+  <circle cx="401" cy="294" r="12" fill="#F6C29B" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="503" cy="294" r="12" fill="#F6C29B" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="452" cy="290" r="51" fill="#F6C29B" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M401 290c-6-42 22-66 54-64c33 2 55 26 47 64c-6-15-16-25-30-29c-6 9-26 15-46 13c-10 3-19 8-25 16z" fill="#4A2C1D" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M450 228c4-10 14-14 22-10" fill="none" stroke-width="4.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <ellipse cx="434" cy="298" rx="6.5" ry="8" fill="#1D1842"/>
+  <ellipse cx="470" cy="298" rx="6.5" ry="8" fill="#1D1842"/>
+  <circle cx="436.5" cy="294.5" r="2.3" fill="#FFFFFF"/>
+  <circle cx="472.5" cy="294.5" r="2.3" fill="#FFFFFF"/>
+  <ellipse cx="419" cy="314" rx="9" ry="5.5" fill="#FF7A63" opacity="0.45"/>
+  <ellipse cx="485" cy="314" rx="9" ry="5.5" fill="#FF7A63" opacity="0.45"/>
+  <path d="M439 314c3 14 23 14 26 0z" fill="#1D1842" stroke-width="3.2" stroke="#1D1842" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M445 321c3-3 11-3 14 0c-3 3-11 3-14 0z" fill="#FF7A63"/></svg>

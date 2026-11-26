@@ -3,7 +3,6 @@
  * Pemilik isi: Orang B. Sumber: Development Handoff §14, §23, §25, §31 dan Technical Stack §22.
  */
 import { anchor, ANCHORS } from "@/lib/anchors";
-import { todo } from "./todo";
 import type { Cta, FooterColumn, ImageAsset, NavLink } from "./types";
 
 export const site = {
@@ -13,32 +12,28 @@ export const site = {
   locale: "id_ID",
 
   seo: {
-    title: "Adaptify | Belajar Sesuai Kebutuhan Anak",
+    title: "Adaptify | Pendamping Belajar Numerasi Anak SD",
     description:
-      "Adaptify membantu anak belajar sesuai kebutuhannya dan membantu orang tua memahami perkembangan serta langkah belajar berikutnya.",
+      "Adaptify membantu anak SD berlatih matematika sesuai kebutuhan. Orang tua bisa meninjau hasil kuis awal, menyetujui rencana belajar, dan mengikuti perkembangan anak.",
     /** Gambar OG dibuat Orang A (1200×630) → public/images/og/og-image.png, lalu isi `src`. */
     ogImage: {
       src: null,
-      alt: "Adaptify — Disukai Anak, Dipercaya Orang Tua.",
+      alt: "Adaptify — Pendamping belajar numerasi anak SD",
       width: 1200,
       height: 630,
     } satisfies ImageAsset,
   },
 
   nav: [
-    { label: "Cara Kerja", href: anchor(ANCHORS.howItWorks) },
-    { label: "Fitur", href: anchor(ANCHORS.features) },
-    { label: "Mengapa Adaptify", href: anchor(ANCHORS.whyAdaptify) },
+    { label: "Cara kerja", href: anchor(ANCHORS.howItWorks) },
+    { label: "Riset", href: anchor(ANCHORS.evidence) },
+    { label: "FAQ", href: anchor(ANCHORS.faq) },
+    { label: "Tentang", href: anchor(ANCHORS.about) },
   ] satisfies NavLink[],
 
-  /**
-   * CTA utama dipakai di navbar, hero dan closing.
-   * Label & tujuan WAJIB mengikuti status produk (Handoff §25): jangan pakai "Mulai" kalau tujuannya belum aktif.
-   * Kalau produk belum public, ganti label ke "Gabung Waitlist" / "Ikuti Perkembangan Adaptify".
-   */
   primaryCta: {
-    label: "Mulai dengan Adaptify",
-    href: todo("URL tujuan CTA utama (tunggu keputusan status produk)"),
+    label: "Lihat cara kerjanya",
+    href: anchor(ANCHORS.howItWorks),
   } satisfies Cta,
 
   /**
@@ -48,23 +43,22 @@ export const site = {
   navSecondaryCta: null as Cta | null,
 
   footer: {
-    description:
-      "Adaptify adalah pendamping belajar yang membantu anak belajar sesuai kebutuhannya dan orang tua memahami perkembangannya.",
+    description: "Pendamping belajar numerasi anak SD",
     columns: [
       {
         title: "Produk",
         links: [
-          { label: "Cara Kerja", href: anchor(ANCHORS.howItWorks) },
-          { label: "Fitur", href: anchor(ANCHORS.features) },
+          { label: "Cara kerja", href: anchor(ANCHORS.howItWorks) },
+          { label: "Riset", href: anchor(ANCHORS.evidence) },
+          { label: "FAQ", href: anchor(ANCHORS.faq) },
         ],
       },
       {
         title: "Perusahaan",
         // href null = halaman belum ada, link disembunyikan otomatis. Isi URL saat halamannya sudah live.
         links: [
-          { label: "Tentang Kami", href: null },
+          { label: "Tentang", href: anchor(ANCHORS.about) },
           { label: "Kontak", href: null },
-          { label: "FAQ", href: null },
         ],
       },
       {
@@ -75,6 +69,7 @@ export const site = {
         ],
       },
     ] satisfies FooterColumn[],
+    backToTop: { label: "Kembali ke atas", href: anchor(ANCHORS.top) },
     copyright: "© 2026 Adaptify. All rights reserved.",
   },
 

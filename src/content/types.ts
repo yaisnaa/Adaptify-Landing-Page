@@ -56,25 +56,68 @@ export type IconName =
   | "chart-line-up"
   | "shield-check";
 
-/** Item highlight singkat (ikon + teks tebal 2 baris), dipakai di bar bawah hero. */
+/** Ilustrasi spot yang tersedia (public/illustrations/spots, dibuat Orang A). */
+export type SpotArt = "quiz" | "plan" | "progress";
+
+/** Satu item section highlight: ilustrasi, judul, deskripsi singkat (1–2 baris). */
 export type HighlightItem = {
-  icon: IconName;
+  art: SpotArt;
   title: string;
+  description: string;
 };
 
 /** Tiga fase visual feature (Technical Stack §14). */
 export type FeatureTheme = "understand" | "child" | "parent";
 
+/** Ringkasan isi layar produk dalam bentuk teks (konten Orang B). UI saat ini memakai screenshot (`FeatureWithImage`). */
+export type ProductPreview = {
+  title: string;
+  details: { label: string; text: string }[];
+  note?: string;
+  items?: string[];
+  fractions?: { numerator: number; denominator: number }[];
+  caption: string;
+};
+
+/** Konten satu langkah fitur (diisi Orang B di features.ts). */
 export type Feature = {
   id: string;
+  legacyAnchor?: string;
   number: string;
   /** Label kecil di atas judul, contoh: "Kenali Kemampuan" */
   label: string;
   title: string;
   description: string;
-  image: ImageAsset;
+  /** Kalimat manfaat, tampil sebagai paragraf kedua. */
+  benefit: string;
+  preview: ProductPreview;
   theme: FeatureTheme;
   viewEvent: AnalyticsEvent;
+};
+
+/** Fitur + screenshot produk yang ditampilkan UI (screenshot dipetakan per `id` di features-screens.ts). */
+export type FeatureWithImage = Feature & {
+  image: ImageAsset;
+  /** Potongan bagian penting layar yang "pop up" keluar dari HP. `src: null` = placeholder. */
+  highlight: ImageAsset;
+};
+
+/** Bentuk konten hero. `eyebrow` & `secondaryCta` opsional: tidak diisi = tidak ditampilkan. */
+export type HeroContent = {
+  eyebrow?: string;
+  title: string;
+  titleHighlight: string;
+  description: string;
+  secondaryCta?: Cta;
+  illustrationAlt: string;
+};
+
+/** Bentuk konten penutup. `subtitle` & `secondaryCta` opsional. */
+export type ClosingContent = {
+  title: string;
+  subtitle?: string;
+  description: string;
+  secondaryCta?: Cta;
 };
 
 export type ValueItem = {
@@ -89,14 +132,4 @@ export type EvidenceSource = {
   url: string;
   /** Tanggal verifikasi terakhir (internal, tidak tampil). Format YYYY-MM-DD. */
   verifiedAt: string;
-};
-
-export type EvidenceItem = {
-  id: string;
-  /** Angka/kalimat besar, contoh: "62,6%". */
-  value: string;
-  description: string;
-  source: EvidenceSource;
-  /** Catatan internal untuk tim (tidak tampil di halaman). */
-  internalCaveat?: string;
 };

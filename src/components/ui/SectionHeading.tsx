@@ -12,7 +12,8 @@ export function SectionHeading({
 }: {
   id: string;
   eyebrow?: string;
-  title: string;
+  /** Teks, atau node bila sebagian judul perlu di-highlight. */
+  title: React.ReactNode;
   description?: string;
   align?: "start" | "center";
   inverse?: boolean;
