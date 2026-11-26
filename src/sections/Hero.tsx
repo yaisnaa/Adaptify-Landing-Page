@@ -27,10 +27,10 @@ function Sparkle({ className }: { className?: string }) {
  * Warna sama di semua ukuran (latar ink 50). Yang berbeda hanya komposisinya.
  *
  * Mobile & tablet (< 1024px), semua rata tengah:
- *   eyebrow → headline → deskripsi → 2 tombol penuh (bertumpuk) → ilustrasi di atas blob → tepi bawah bergelombang
+ *   headline → deskripsi → CTA → ilustrasi di atas blob → tepi bawah bergelombang
  *
  * Desktop (≥ 1024px), latar terang, dua kolom:
- *   [ copy + tombol + link play ]  [ ilustrasi di atas lingkaran bertumpuk ]
+ *   [ copy + CTA ]  [ ilustrasi di atas lingkaran bertumpuk ]
  *   [ bar highlight 3 item menumpang di bagian bawah hero                ]
  */
 export function Hero() {
@@ -44,11 +44,6 @@ export function Hero() {
         <Container className="grid grid-cols-1 items-center gap-10 pt-10 lg:grid-cols-2 lg:gap-8 lg:pt-6">
           {/* ---------- Copy ---------- */}
           <div className="mx-auto max-w-xl text-center lg:mx-0 lg:pb-28 lg:text-left">
-            {hero.eyebrow && (
-              <p className="mb-4 text-body-small font-extrabold text-grape-700 lg:text-label lg:uppercase">
-                {hero.eyebrow}
-              </p>
-            )}
             <Reveal>
               <h1 id="hero-title" className="font-display text-hero text-balance text-ink-900">
                 {hero.title} <span className="block text-grape-600">{hero.titleHighlight}</span>
@@ -58,34 +53,14 @@ export function Hero() {
               <p className="mt-5 text-lead text-pretty text-ink-700">{hero.description}</p>
             </Reveal>
 
-            {/* Tombol mobile: dua tombol penuh, bertumpuk */}
-            <Reveal delay={0.2} className="mx-auto mt-8 flex max-w-sm flex-col gap-4 lg:hidden">
+            <Reveal delay={0.2} className="mx-auto mt-8 max-w-sm lg:mx-0 lg:max-w-none">
               <Button
                 href={site.primaryCta.href}
                 size="lg"
                 event="hero_primary_cta_click"
-                className="w-full rounded-pill!"
+                className="w-full max-lg:rounded-pill! lg:w-auto"
               >
                 {site.primaryCta.label}
-              </Button>
-              <Button
-                href={hero.secondaryCta.href}
-                variant="secondary"
-                size="lg"
-                event={hero.secondaryCta.event}
-                className="w-full rounded-pill!"
-              >
-                {hero.secondaryCta.label}
-              </Button>
-            </Reveal>
-
-            {/* Tombol desktop: tombol utama + link dengan ikon play */}
-            <Reveal delay={0.2} className="mt-8 hidden flex-wrap items-center gap-x-8 gap-y-4 lg:flex">
-              <Button href={site.primaryCta.href} size="lg" event="hero_primary_cta_click">
-                {site.primaryCta.label}
-              </Button>
-              <Button href={hero.secondaryCta.href} variant="tertiary" withPlayIcon event={hero.secondaryCta.event}>
-                {hero.secondaryCta.label}
               </Button>
             </Reveal>
           </div>

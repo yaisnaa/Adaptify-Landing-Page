@@ -28,22 +28,21 @@ adaptify-design-system/   design system "Ceria" (read-only, sumber dari aplikasi
 public/
 ├── brand/                logo (menunggu tim brand)
 ├── illustrations/        Kani & background dari design system
-└── images/               screenshot produk (hero, features) & OpenGraph
+└── images/               aset OpenGraph
 scripts/
 └── check-content.mjs     pengecek placeholder konten
 src/
 ├── app/                  layout, page, globals.css, robots, sitemap
 ├── components/
-│   ├── ui/               Button, Container, Section, SectionHeading, ProductFrame, ImagePlaceholder, ValueCard, EvidenceCard, SourceLink, Icon
+│   ├── ui/               Button, Container, Section, SectionHeading, ProductFrame, ValueCard, SourceLink, Icon
 │   ├── layout/           Navbar, MobileNavigation, Footer, Logo
 │   └── motion/           Reveal, HeroAnimation, FeatureStory (GSAP), TrackView
-├── sections/             Hero, Problem, Intro, Bridge, Features, WhyAdaptify, Evidence, ClosingCTA
+├── sections/             Hero, Features, WhyAdaptify, Evidence, FAQ, ClosingCTA
 ├── content/              SEMUA isi halaman sebagai data (types.ts = kontrak)
 └── lib/                  animation, analytics, anchors, utils
 ```
 
-Komponen membaca isi dari `src/content/`. Teks yang belum final ditulis `todo("...")` dan gambar yang belum ada
-`src: null`, keduanya tampil sebagai placeholder di halaman.
+Komponen membaca isi dari `src/content/`. Pengecek konten mendeteksi teks bertanda `todo("...")` dan aset gambar bertanda `src: null`.
 
 ## Dokumen
 

@@ -11,6 +11,8 @@ export const ANALYTICS_EVENTS = [
   "feature_05_view",
   "feature_06_view",
   "feature_07_view",
+  "feature_progress_chat_view",
+  "feature_successor_plan_view",
   "why_adaptify_view",
   "evidence_section_view",
   "closing_cta_click",

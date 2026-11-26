@@ -1,13 +1,12 @@
-/** ID section untuk navigasi anchor (Development Handoff §31). Dipakai bersama oleh section dan konten. */
+/** ID section untuk navigasi anchor. Dipakai bersama oleh section dan konten. */
 export const ANCHORS = {
   top: "top",
-  problem: "masalah",
-  intro: "kenalkan-adaptify",
   howItWorks: "cara-kerja",
   features: "fitur",
   whyAdaptify: "mengapa-adaptify",
-  evidence: "mengapa-ini-penting",
-  closing: "mulai",
+  evidence: "riset",
+  faq: "faq",
+  about: "tentang",
 } as const;
 
 export const anchor = (id: (typeof ANCHORS)[keyof typeof ANCHORS]) => `#${id}`;

@@ -7,7 +7,7 @@ import { TrackView } from "@/components/motion/TrackView";
 import { ANCHORS } from "@/lib/anchors";
 import { STAGGER } from "@/lib/animation";
 
-/** Section 06 — Why Adaptify, empat value card. */
+/** Peran anak dan orang tua saat berbagi satu HP. */
 export function WhyAdaptify() {
   return (
     <Section id={ANCHORS.whyAdaptify} labelledBy="why-title">
@@ -15,7 +15,7 @@ export function WhyAdaptify() {
         <Reveal>
           <SectionHeading id="why-title" title={whyAdaptify.title} />
         </Reveal>
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2">
           {whyAdaptify.values.map((item, i) => (
             <li key={i}>
               <Reveal delay={i * STAGGER} className="h-full">

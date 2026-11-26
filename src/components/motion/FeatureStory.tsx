@@ -49,11 +49,11 @@ export function FeatureStory({ features }: { features: Feature[] }) {
 
   return (
     <div ref={root} className="lg:grid lg:grid-cols-2 lg:gap-16">
-      <ol className="space-y-20 lg:space-y-0">
+      <ol role="list" className="space-y-20 lg:space-y-0">
         {features.map((feature) => (
           <li key={feature.id} data-feature-step className="lg:flex lg:min-h-[85vh] lg:items-center">
             <TrackView event={feature.viewEvent} className="w-full">
-              <div className="max-w-xl">
+              <div id={feature.legacyAnchor} className="max-w-xl">
                 <p
                   className={cn(
                     "inline-flex items-center gap-2 rounded-pill px-3 py-1 text-label uppercase",
@@ -63,31 +63,35 @@ export function FeatureStory({ features }: { features: Feature[] }) {
                   <span aria-hidden>{feature.number}</span>
                   {feature.label}
                 </p>
-                <h3 className="mt-4 font-display text-h3 text-balance text-ink-900">{feature.title}</h3>
+                <h3 id={feature.id} tabIndex={-1} className="mt-4 scroll-mt-14 font-display text-h3 text-balance text-ink-900">
+                  {feature.title}
+                </h3>
                 <p className="mt-4 text-lead text-pretty text-ink-700">{feature.description}</p>
+                <p className="mt-5 max-w-prose rounded-control bg-white px-5 py-4 text-body text-ink-700">
+                  <strong className="text-grape-700">Manfaatnya.</strong>{" "}{feature.benefit}
+                </p>
               </div>
-              <div className="mt-10 lg:hidden">
-                <ProductFrame image={feature.image} sizes="(max-width: 768px) 80vw, 360px" />
+              <div className="mt-10 lg:sr-only">
+                <ProductFrame preview={feature.preview} />
               </div>
             </TrackView>
           </li>
         ))}
       </ol>
 
-      <div className="hidden lg:block">
+      <div aria-hidden className="hidden lg:block">
         <div className="sticky top-24 flex h-[calc(100vh-8rem)] items-center justify-center">
           <div className="relative w-full max-w-[360px]">
             {features.map((feature, i) => (
               <div
                 key={feature.id}
-                aria-hidden={i !== active}
                 className={cn(
                   "transition-[opacity,transform] duration-500 ease-standard",
                   i === 0 ? "relative" : "absolute inset-0",
                   i === active ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0",
                 )}
               >
-                <ProductFrame image={feature.image} sizes="360px" />
+                <ProductFrame preview={feature.preview} />
               </div>
             ))}
           </div>

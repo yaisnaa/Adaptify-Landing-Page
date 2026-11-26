@@ -1,97 +1,150 @@
-/**
- * Tujuh core features (Technical Stack §13, §14, §28).
- * Pemilik isi: Orang B. Sumber: Copy Deck "Feature 01–07", Handoff §9 (termasuk guardrail tiap fitur).
- *
- * `id`, `number`, `theme` dan `viewEvent` adalah struktur (jangan diubah tanpa diskusi dengan Orang A).
- * Screenshot: taruh di `public/images/features/<id>.avif`, lalu isi `src`, `width`, `height`.
- */
-import type { Feature, ImageAsset } from "./types";
-
-/** Screenshot belum tersedia → UI menampilkan placeholder. Ganti per fitur dengan objek gambar lengkap saat file siap. */
-const screen = (alt: string): ImageAsset => ({ src: null, alt, width: 1080, height: 2340 });
+import type { Feature } from "./types";
 
 export const featuresSection = {
-  /** Copy usulan (tidak ada di Copy Deck) — perlu review tim. */
-  title: "Tujuh langkah Adaptify mendampingi belajar anak.",
-  closingLine: "Satu perjalanan belajar untuk anak. Satu gambaran yang jelas untuk orang tua.",
+  title: "7 langkah belajar bersama Adaptify",
+  description: "Ikuti contoh alur kelas 5, dari menemukan fokus latihan pecahan hingga menyiapkan rencana belajar berikutnya.",
 };
 
 export const features: Feature[] = [
   {
     id: "diagnostic",
     number: "01",
-    label: "Kenali Kemampuan",
-    title: "Mulai dari memahami, bukan menebak.",
+    label: "Kuis Awal dan Temuan",
+    title: "Anak mengerjakan Kuis Awal",
     description:
-      "Adaptify membantu memetakan kemampuan awal anak sehingga perjalanan belajar dimulai dari apa yang benar-benar mereka butuhkan. Hasil evaluasi digunakan untuk memahami area yang sudah kuat dan area yang masih membutuhkan perhatian.",
-    image: screen("Tampilan evaluasi kemampuan awal anak di Adaptify"),
+      "Orang tua membuat profil, lalu anak mengerjakan kuis untuk melihat keterampilan matematika yang perlu diperiksa lebih lanjut. Hasilnya dirangkum di Temuan agar orang tua bisa meninjau keterampilan anak.",
+    benefit:
+      "Temuan memberi titik awal untuk memilih fokus belajar. Orang tua bisa melihat apa yang sudah tampak kuat, apa yang perlu dilatih, dan bagian mana yang masih perlu diperiksa.",
+    preview: {
+      title: "Temuan kuis awal",
+      details: [{ label: "Fokus latihan", text: "Mengenali pecahan senilai" }],
+      note: "Contohnya, melihat bahwa 1/2 dan 2/4 menunjukkan bagian yang sama besar.",
+      caption: "Ilustrasi layar Temuan dalam contoh alur kelas 5.",
+    },
     theme: "understand",
     viewEvent: "feature_01_view",
   },
   {
     id: "learning-path",
+    legacyAnchor: "fokus-sekolah",
     number: "02",
-    label: "Belajar Sesuai Kebutuhan",
-    title: "Setiap anak punya perjalanan belajarnya sendiri.",
+    label: "Rencana dan Penyesuaian",
+    title: "Orang tua meninjau dan menyesuaikan Rencana Belajar",
     description:
-      "Adaptify membantu mengarahkan aktivitas belajar berdasarkan kebutuhan dan perkembangan anak, bukan memberikan pengalaman yang sama kepada semua pengguna.",
-    image: screen("Tampilan jalur belajar yang disesuaikan dengan kebutuhan anak"),
+      "Adaptify mengusulkan fokus latihan dari hasil kuis. Orang tua meninjau alasannya, mengatur jadwal, lalu menyetujui rencana. Saat rencana berjalan, orang tua bisa mengubah jadwal, menjeda, atau melanjutkannya.",
+    benefit:
+      "Latihan tetap punya fokus yang jelas saat jadwal keluarga berubah. Menjelang ulangan, orang tua juga bisa meninjau dan menyetujui fokus sementara lewat Fokus Sekolah untuk topik yang didukung.",
+    preview: {
+      title: "Rencana Belajar 14 Hari",
+      details: [
+        { label: "Fokus", text: "Pecahan senilai" },
+        { label: "Jadwal", text: "Atur hari latihan, jeda, atau lanjutkan rencana." },
+        { label: "Fokus Sekolah", text: "Tinjau usulan fokus sementara menjelang ulangan." },
+      ],
+      caption: "Ilustrasi layar Rencana Belajar.",
+    },
     theme: "understand",
     viewEvent: "feature_02_view",
   },
   {
-    id: "practice",
+    id: "mode-anak",
     number: "03",
-    label: "Latihan Terarah",
-    title: "Bukan lebih banyak soal. Lebih tepat soal.",
+    label: "Mode Anak dan PIN",
+    title: "Satu HP untuk anak dan orang tua",
     description:
-      "Setiap latihan memiliki tujuan yang jelas untuk membantu anak memperkuat kemampuan tertentu sehingga waktu belajar digunakan pada area yang memang perlu dikembangkan.",
-    image: screen("Tampilan latihan soal terarah untuk anak"),
-    theme: "understand",
-    viewEvent: "feature_03_view",
-  },
-  {
-    id: "child-mode",
-    number: "04",
-    label: "Child Mode",
-    title: "Dibuat untuk anak, bukan sekadar dipakai oleh anak.",
-    description:
-      "Child Mode memberikan pengalaman yang sederhana, ramah, dan mudah dipahami sehingga anak dapat fokus pada aktivitas belajar tanpa dibebani informasi yang tidak mereka perlukan.",
-    image: screen("Tampilan beranda Child Mode Adaptify"),
+      "Orang tua menyerahkan HP lewat Mode Anak supaya anak bisa membuka Materi, latihan, dan Cek Kemajuan. Saat HP dikembalikan, orang tua memakai PIN untuk kembali ke Mode Orang Tua.",
+    benefit:
+      "Anak bisa fokus pada aktivitas belajarnya. Pengaturan rencana dan hasil belajar tetap tersedia di Mode Orang Tua.",
+    preview: {
+      title: "Mode Anak",
+      details: [
+        { label: "Aktivitas anak", text: "Materi, latihan, dan Cek Kemajuan." },
+        { label: "Mode Orang Tua", text: "Masukkan PIN orang tua untuk kembali." },
+      ],
+      caption: "Ilustrasi perpindahan mode dalam satu HP.",
+    },
     theme: "child",
     viewEvent: "feature_04_view",
   },
   {
+    id: "practice",
+    legacyAnchor: "belajar-di-rumah",
+    number: "04",
+    label: "Materi dan Latihan",
+    title: "Anak belajar lewat materi, latihan, dan kegiatan di rumah",
+    description:
+      "Anak berlatih sesuai fokus rencana dan bisa membuka Materi yang tersedia untuk melihat contoh bergambar. Pada keterampilan yang memiliki panduan, orang tua juga bisa menemukan ide kegiatan di rumah.",
+    benefit:
+      "Keluarga bisa membahas konsep yang sama dengan benda di sekitar. Misalnya, lipat dua kertas berukuran sama, satu menjadi dua bagian dan satu menjadi empat, lalu bandingkan 1/2 dan 2/4.",
+    preview: {
+      title: "Materi",
+      details: [{ label: "Pecahan senilai", text: "1/2 dan 2/4 menunjukkan bagian yang sama besar." }],
+      fractions: [
+        { numerator: 1, denominator: 2 },
+        { numerator: 2, denominator: 4 },
+      ],
+      caption: "Ilustrasi materi pecahan senilai.",
+    },
+    theme: "child",
+    viewEvent: "feature_03_view",
+  },
+  {
     id: "checkpoint",
     number: "05",
-    label: "Checkpoint Berkala",
-    title: "Tidak hanya selesai belajar. Pastikan mereka berkembang.",
+    label: "Cek Kemajuan dan Monitor",
+    title: "Orang tua melihat hasil Cek Kemajuan",
     description:
-      "Checkpoint berkala membantu melihat perubahan pemahaman anak setelah menjalani aktivitas belajar, sehingga perkembangan tidak hanya dinilai dari banyaknya tugas yang selesai.",
-    image: screen("Tampilan checkpoint berkala untuk melihat perubahan pemahaman anak"),
-    theme: "child",
+      "Dalam contoh rencana 14 hari, anak bisa mengikuti Cek Kemajuan sekitar hari ke-7 dan ke-14. Orang tua bisa melihat hasil tiap cek, jadwal, dan riwayat latihan di Monitor.",
+    benefit:
+      "Monitor membantu orang tua membedakan hari tanpa jadwal dan latihan yang terlewat. Hasil cek memberi petunjuk tentang keterampilan yang perlu diulang bersama anak.",
+    preview: {
+      title: "Monitor",
+      details: [{ label: "Fokus latihan", text: "Pecahan senilai" }],
+      items: ["Hasil cek kemajuan tengah rencana", "Hasil cek kemajuan akhir rencana"],
+      caption: "Ilustrasi informasi yang bisa dilihat di Monitor.",
+    },
+    theme: "parent",
     viewEvent: "feature_05_view",
   },
   {
-    id: "parent-insight",
+    id: "chatbot-perkembangan",
     number: "06",
-    label: "Parent Insight",
-    title: "Dari aktivitas belajar menjadi insight yang berarti.",
+    label: "Chatbot Perkembangan",
+    title: "Tanya tentang perkembangan anak dengan bahasa sehari-hari",
     description:
-      "Orang tua tidak perlu membaca angka dan grafik yang rumit. Adaptify menerjemahkan perkembangan belajar menjadi informasi yang lebih mudah dipahami dan digunakan.",
-    image: screen("Tampilan ringkasan perkembangan belajar anak di Parent Mode"),
+      "Saat fitur obrolan tersedia di Mode Orang Tua, orang tua bisa bertanya tentang latihan, hasil cek, atau fokus belajar anak. Jawabannya merujuk pada catatan belajar anak yang tersedia.",
+    benefit:
+      "Orang tua bisa langsung menanyakan bagian yang ingin dipahami, misalnya keterampilan apa yang masih tercatat sebagai fokus latihan.",
+    preview: {
+      title: "Obrolan Perkembangan",
+      details: [
+        { label: "Pertanyaan orang tua", text: "Apa fokus latihan anak saat ini?" },
+        { label: "Contoh jawaban", text: "Rencana belajar mencatat pecahan senilai sebagai fokus latihan." },
+      ],
+      caption: "Ilustrasi chatbot perkembangan yang masih dalam pengujian.",
+    },
     theme: "parent",
-    viewEvent: "feature_06_view",
+    viewEvent: "feature_progress_chat_view",
   },
   {
-    id: "actionable-guidance",
+    id: "rencana-lanjutan",
     number: "07",
-    label: "Langkah Berikutnya",
-    title: "Bukan hanya tahu hasilnya. Tahu apa yang harus dilakukan berikutnya.",
+    label: "Rencana Lanjutan",
+    title: "Lanjut belajar dari hasil rencana pertama",
     description:
-      "Adaptify membantu orang tua memahami kapan anak membutuhkan dukungan dan memberikan langkah sederhana yang dapat dilakukan untuk mendampingi proses belajarnya.",
-    image: screen("Tampilan saran langkah berikutnya untuk orang tua di Adaptify"),
+      "Setelah rencana pertama dan Cek Kemajuan akhir selesai, orang tua bisa meminta usulan rencana berikutnya. Adaptify memakai hasil cek akhir untuk menyiapkan fokus lanjutan. Orang tua meninjau fokus dan jadwal sebelum menyetujui rencana baru.",
+    benefit:
+      "Anak bisa melanjutkan dari hasil latihan sebelumnya. Fokus yang masih perlu diperkuat bisa dibawa ke rencana berikutnya.",
+    preview: {
+      title: "Rencana Lanjutan",
+      details: [
+        { label: "Dasar usulan", text: "Hasil Cek Kemajuan akhir dari rencana pertama." },
+        { label: "Contoh fokus", text: "Perkuat pecahan senilai bila masih perlu dilatih." },
+      ],
+      note: "Tinjau fokus dan jadwal, lalu setujui rencana berikutnya.",
+      caption: "Ilustrasi perpindahan dari rencana pertama ke rencana berikutnya.",
+    },
     theme: "parent",
-    viewEvent: "feature_07_view",
+    viewEvent: "feature_successor_plan_view",
   },
 ];

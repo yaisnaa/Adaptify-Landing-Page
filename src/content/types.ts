@@ -4,12 +4,12 @@
  * - Orang A (UI) yang mengubah tipe di file ini. Kalau komponen butuh field baru, tambahkan di sini dulu.
  * - Orang B (Konten) mengisi nilai di file-file `src/content/*.ts` sesuai tipe ini.
  * - Semua teks yang belum final ditulis dengan `todo("...")` supaya mudah dicari (`pnpm content:check`).
- * - Gambar yang belum ada ditulis `src: null`; UI otomatis menampilkan kotak placeholder.
+ * - Gambar yang belum ada ditulis `src: null`.
  */
 
 import type { AnalyticsEvent } from "@/lib/analytics";
 
-/** Gambar dari folder `public/`. `src: null` = belum ada, UI menampilkan placeholder. */
+/** Gambar dari folder `public/`. `src: null` = belum ada. */
 export type ImageAsset = {
   /** Path dari `public/`, contoh: "/images/features/diagnostic.avif" */
   src: string | null;
@@ -65,14 +65,25 @@ export type HighlightItem = {
 /** Tiga fase visual feature (Technical Stack §14). */
 export type FeatureTheme = "understand" | "child" | "parent";
 
+export type ProductPreview = {
+  title: string;
+  details: { label: string; text: string }[];
+  note?: string;
+  items?: string[];
+  fractions?: { numerator: number; denominator: number }[];
+  caption: string;
+};
+
 export type Feature = {
   id: string;
+  legacyAnchor?: string;
   number: string;
   /** Label kecil di atas judul, contoh: "Kenali Kemampuan" */
   label: string;
   title: string;
   description: string;
-  image: ImageAsset;
+  benefit: string;
+  preview: ProductPreview;
   theme: FeatureTheme;
   viewEvent: AnalyticsEvent;
 };
@@ -89,14 +100,4 @@ export type EvidenceSource = {
   url: string;
   /** Tanggal verifikasi terakhir (internal, tidak tampil). Format YYYY-MM-DD. */
   verifiedAt: string;
-};
-
-export type EvidenceItem = {
-  id: string;
-  /** Angka/kalimat besar, contoh: "62,6%". */
-  value: string;
-  description: string;
-  source: EvidenceSource;
-  /** Catatan internal untuk tim (tidak tampil di halaman). */
-  internalCaveat?: string;
 };

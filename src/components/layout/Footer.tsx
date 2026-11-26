@@ -31,7 +31,12 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <p className="mt-16 border-t border-night-700 pt-6 text-body-small">{site.footer.copyright}</p>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-night-700 pt-6 text-body-small">
+          <p>{site.footer.copyright}</p>
+          <a href={site.footer.backToTop.href} className="font-bold hover:text-white hover:underline">
+            {site.footer.backToTop.label}
+          </a>
+        </div>
       </Container>
     </footer>
   );
